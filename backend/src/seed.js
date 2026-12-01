@@ -1,4 +1,4 @@
-const { sequelize, Manufacturer, Product } = require('./models');
+const { sequelize, Manufacturer, Product, Order, User } = require('./models');
 
 const manufacturersData = [
   {
@@ -260,6 +260,78 @@ const buildProducts = (m) => [
   },
 ];
 
+const usersData = [
+  {
+    fullName: 'Javier Morales',
+    email: 'javier.morales@example.com',
+    shippingAddress: 'Calle de Alcalá 142, 28009 Madrid',
+  },
+  {
+    fullName: 'Lucía Herrera',
+    email: 'lucia.herrera@example.com',
+    shippingAddress: 'Paseo de la Castellana 88, 28046 Madrid',
+  },
+  {
+    fullName: 'Diego Navarro',
+    email: 'diego.navarro@example.com',
+    shippingAddress: 'Calle de Serrano 54, 28001 Madrid',
+  },
+];
+
+const buildOrders = (u) => [
+  {
+    orderNumber: 'SHC-2026-0001',
+    items: [
+      {
+        productId: 10,
+        name: 'Rode NT1 Signature Series Condenser Mic',
+        quantity: 1,
+        unitPrice: 169.0,
+      },
+      {
+        productId: 16,
+        name: 'Focusrite Scarlett Solo 4th Gen',
+        quantity: 1,
+        unitPrice: 139.0,
+      },
+    ],
+    totalAmount: '308.00',
+    estimatedDeliveryMinutes: 28,
+    status: 'CONFIRMED_SIMULATED',
+    userId: u['javier.morales@example.com'].id,
+  },
+  {
+    orderNumber: 'SHC-2026-0002',
+    items: [
+      {
+        productId: 9,
+        name: 'Lenovo LOQ 15 RTX 4060 16GB RAM',
+        quantity: 1,
+        unitPrice: 999.0,
+      },
+    ],
+    totalAmount: '999.00',
+    estimatedDeliveryMinutes: 35,
+    status: 'CONFIRMED_SIMULATED',
+    userId: u['lucia.herrera@example.com'].id,
+  },
+  {
+    orderNumber: 'SHC-2026-0003',
+    items: [
+      {
+        productId: 22,
+        name: 'ASUS ROG Azoth Wireless Mechanical Keyboard',
+        quantity: 1,
+        unitPrice: 249.0,
+      },
+    ],
+    totalAmount: '249.00',
+    estimatedDeliveryMinutes: 19,
+    status: 'CONFIRMED_SIMULATED',
+    userId: u['diego.navarro@example.com'].id,
+  },
+];
+
 async function seed() {
   try {
     await sequelize.authenticate();
@@ -280,6 +352,20 @@ async function seed() {
 
     const productsData = buildProducts(manufacturerMap);
     await Product.bulkCreate(productsData);
+    
+    
+    const createdUsers = await User.bulkCreate(usersData, {
+    returning: true,
+    });
+
+    const userMap = createdUsers.reduce((acc, user) => {
+    acc[user.email] = user;
+    return acc;
+    }, {});
+
+    await Order.bulkCreate(buildOrders(userMap));
+    console.log('Usuarios y pedidos de ejemplo insertados.');
+
 
     console.log(
       `Seed completado: ${createdManufacturers.length} fabricantes y ${productsData.length} productos insertados.`

@@ -1,12 +1,13 @@
 const sequelize = require('../config/database');
 const Manufacturer = require('./Manufacturer');
 const Product = require('./Product');
+const User = require('./User');
+const Order = require('./Order');
 
+// 1:N Fabricante -> Productos
 Manufacturer.hasMany(Product, {
   foreignKey: 'manufacturerId',
   as: 'products',
-  onDelete: 'RESTRICT',
-  onUpdate: 'CASCADE',
 });
 
 Product.belongsTo(Manufacturer, {
@@ -14,8 +15,21 @@ Product.belongsTo(Manufacturer, {
   as: 'manufacturer',
 });
 
+// 1:N Usuario -> Pedidos
+User.hasMany(Order, {
+  foreignKey: 'userId',
+  as: 'orders',
+});
+
+Order.belongsTo(User, {
+  foreignKey: 'userId',
+  as: 'user',
+});
+
 module.exports = {
   sequelize,
   Manufacturer,
   Product,
+  User,
+  Order,
 };
