@@ -1,10 +1,12 @@
 //Este middleware se encarga de los errores centralizados (validacion 400, no encontrado 404 e inesperado 500)
 
-class AppError extends error {
+class AppError extends Error {
   constructor(message, statusCode = 500) {
     super(message);
     this.statusCode = statusCode;
     this.isOperational = true;
+
+    Error.captureStackTrace(this, this.constructor);
   } 
 }
 
