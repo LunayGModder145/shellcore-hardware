@@ -9,11 +9,25 @@ const ALLOWED_SORT_FIELDS = {
     price: 'price',
   };
 
+/**
+ * Servicio encargado de la lógica de negocio, filtrado, paginación y consulta de productos.
+*/
 class ProductService {
     constructor(productModel = Product, manufacturerModel = Manufacturer) {
         this.Product = productModel
         this.Manufacturer = manufacturerModel
     }
+
+/**
+   * Lista productos de forma paginada (10 por página) con búsqueda y ordenación.
+   * @param {object} [options={}] - Opciones de consulta.
+   * @param {number|string} [options.page=1] - Número de página (>= 1).
+   * @param {'name'|'relevance'|'price'} [options.sortBy='relevance'] - Campo por el cual ordenar.
+   * @param {'ASC'|'DESC'} [options.order='DESC'] - Dirección de ordenación.
+   * @param {string} [options.q=''] - Término de búsqueda por nombre de producto o fabricante.
+   * @returns {Promise<object>} Objeto con `data`, `pagination`, `sort` y `query`.
+   * @throws {AppError} Si `page`, `sortBy` u `order` tienen valores inválidos (400).
+*/
 
     async listProducts({ page = 1, sortBy = 'relevance', order = 'DESC', q = '', } = {}) {
         const parsedPage = Number.parseInt(page, 10);
@@ -84,6 +98,13 @@ class ProductService {
       query: trimmedQuery,
     };
   }
+
+/**
+   * Obtiene el detalle completo de un producto por su ID junto con su fabricante.
+   * @param {number|string} id - Identificador numérico positivo del producto.
+   * @returns {Promise<object>} Instancia del producto con datos del fabricante.
+   * @throws {AppError} Si el ID no es válido (400) o el producto no existe (404).
+*/
 
   async getProductById(id) {
     const parsedId = Number.parseInt(id, 10);
