@@ -1,0 +1,37 @@
+:root {
+/* Paleta basada de MediaMarkt, recordatorio para eventualmente cambiarlo a verde */
+  --color-brand-green: #15803d;
+  --color-brand-green-hover: #166534;
+  --color-brand-green-soft: #dcfce7;
+
+  --color-bg-page: #f4f5f7;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #eef0f3;
+
+  --color-text-primary: #1a1c1e;
+  --color-text-secondary: #525866;
+  --color-text-muted: #7a8291;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #dce0e8;
+  --color-border-strong: #c4cad4;
+
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #c81e1e;
+
+    /* Tipografía y layout */
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+
+    --container-max: 1280px;
+}
+
