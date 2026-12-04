@@ -3,12 +3,16 @@ import { Header } from './components/Header/Header';
 import { Main } from './components/Main/Main';
 import { Footer } from './components/Footer/Footer';
 import { CatalogPage } from './Pages/CatalogPage/CatalogPage';
+import { ProductDetailPage } from './Pages/ProductDetailPage/ProductDetailPage';
 import { useProducts } from './Hooks/useProducts';
 import { useWishlist } from './Hooks/useWishlist';
 import { useCart } from './Hooks/useCart';
 import { useProductDetail } from './Hooks/useProductDetail';
 
 export function App() {
+  const [activeView, setActiveView] = useState('catalog');
+  const [selectedProductId, setSelectedProductId] = useState(null);
+
   const {
     products,
     pagination,
@@ -18,104 +22,68 @@ export function App() {
     setPage,
     setSearchQuery,
     setSorting,
-    resetFilters,
   } = useProducts();
 
-  const {
-    wishlistIds,
-    wishlistCount,
-    isWishlisted,
-    toggleWishlist,
-    clearWishlist,
-  } = useWishlist();
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const { totalItems, addItem } = useCart();
 
   const {
-    items: cartItems,
-    totalItems,
-    subtotal,
-    addItem,
-    clearCart,
-  } = useCart();
+    product: detailProduct,
+    manufacturer: detailManufacturer,
+    loading: detailLoading,
+    error: detailError,
+  } = useProductDetail(activeView === 'detail' ? selectedProductId : null);
 
-  const [inspectedProductId, setInspectedProductId] = useState(null);
-  const { product: inspectedProduct, manufacturer: inspectedManufacturer } =
-    useProductDetail(inspectedProductId);
+  const handleSelectProduct = (productId) => {
+    setSelectedProductId(productId);
+    setActiveView('detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-  const formattedSubtotal = Number(subtotal || 0).toLocaleString('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  });
+  const handleGoCatalog = () => {
+    setActiveView('catalog');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div id="top" className="app-shell">
-      <Header cartCount={totalItems} />
+      <Header
+        cartCount={totalItems}
+        activeView={activeView}
+        onGoCatalog={handleGoCatalog}
+        onOpenCart={() => console.log('Abrir carrito (siguiente tarjeta)')}
+      />
 
       <Main>
-        {/* Barra temporal de comprobación de hooks */}
-        <section
-          className="card"
-          style={{
-            padding: '0.9rem 1rem',
-            marginBottom: '1rem',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.75rem',
-            fontSize: '0.9rem',
-          }}
-        >
-          <div>
-            <strong>Pruebas de hooks:</strong>{' '}
-            <span>Deseados: {wishlistCount}</span> ·{' '}
-            <span>
-              Carrito: {totalItems} ud. ({formattedSubtotal})
-            </span>
-            {inspectedProduct && (
-              <>
-                {' '}
-                ·{' '}
-                <span>
-                  Último clic: <strong>{inspectedProduct.name}</strong>
-                  {inspectedManufacturer?.name
-                    ? ` (${inspectedManufacturer.name})`
-                    : ''}
-                </span>
-              </>
-            )}
-          </div>
+        {activeView === 'catalog' && (
+          <CatalogPage
+            products={products}
+            pagination={pagination}
+            filters={filters}
+            loading={loading}
+            error={error}
+            onSearchChange={setSearchQuery}
+            onSortChange={setSorting}
+            onPageChange={setPage}
+            onSelectProduct={handleSelectProduct}
+            isWishlisted={isWishlisted}
+            onToggleWishlist={toggleWishlist}
+            onAddToCart={addItem}
+          />
+        )}
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-            <button type="button" className="btn" onClick={resetFilters}>
-              Reset filtros
-            </button>
-            {wishlistIds.length > 0 && (
-              <button type="button" className="btn" onClick={clearWishlist}>
-                Limpiar deseados
-              </button>
-            )}
-            {cartItems.length > 0 && (
-              <button type="button" className="btn" onClick={clearCart}>
-                Vaciar carrito
-              </button>
-            )}
-          </div>
-        </section>
-
-        <CatalogPage
-          products={products}
-          pagination={pagination}
-          filters={filters}
-          loading={loading}
-          error={error}
-          onSearchChange={setSearchQuery}
-          onSortChange={setSorting}
-          onPageChange={setPage}
-          onSelectProduct={(id) => setInspectedProductId(id)}
-          isWishlisted={isWishlisted}
-          onToggleWishlist={toggleWishlist}
-          onAddToCart={addItem}
-        />
+        {activeView === 'detail' && (
+          <ProductDetailPage
+            product={detailProduct}
+            manufacturer={detailManufacturer}
+            loading={detailLoading}
+            error={detailError}
+            isWishlisted={detailProduct ? isWishlisted(detailProduct.id) : false}
+            onBackToCatalog={handleGoCatalog}
+            onToggleWishlist={toggleWishlist}
+            onAddToCart={addItem}
+          />
+        )}
       </Main>
 
       <Footer />
