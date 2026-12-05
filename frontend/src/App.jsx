@@ -4,6 +4,7 @@ import { Main } from './components/Main/Main';
 import { Footer } from './components/Footer/Footer';
 import { CatalogPage } from './Pages/CatalogPage/CatalogPage';
 import { ProductDetailPage } from './Pages/ProductDetailPage/ProductDetailPage';
+import { WishlistPage } from './Pages/WishlistPage/WishlistPage';
 import { useProducts } from './Hooks/useProducts';
 import { useWishlist } from './Hooks/useWishlist';
 import { useCart } from './Hooks/useCart';
@@ -24,7 +25,14 @@ export function App() {
     setSorting,
   } = useProducts();
 
-  const { isWishlisted, toggleWishlist } = useWishlist();
+  const {
+    wishlistIds,
+    wishlistCount,
+    isWishlisted,
+    toggleWishlist,
+    clearWishlist,
+  } = useWishlist();
+
   const { totalItems, addItem } = useCart();
 
   const {
@@ -45,12 +53,19 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenWishlist = () => {
+    setActiveView('wishlist');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div id="top" className="app-shell">
       <Header
         cartCount={totalItems}
+        wishlistCount={wishlistCount}
         activeView={activeView}
         onGoCatalog={handleGoCatalog}
+        onOpenWishlist={handleOpenWishlist}
         onOpenCart={() => console.log('Abrir carrito (siguiente tarjeta)')}
       />
 
@@ -82,6 +97,18 @@ export function App() {
             onBackToCatalog={handleGoCatalog}
             onToggleWishlist={toggleWishlist}
             onAddToCart={addItem}
+          />
+        )}
+
+        {activeView === 'wishlist' && (
+          <WishlistPage
+            wishlistIds={wishlistIds}
+            isWishlisted={isWishlisted}
+            onToggleWishlist={toggleWishlist}
+            onClearWishlist={clearWishlist}
+            onAddToCart={addItem}
+            onSelectProduct={handleSelectProduct}
+            onBackToCatalog={handleGoCatalog}
           />
         )}
       </Main>
