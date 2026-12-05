@@ -1,4 +1,5 @@
 import { ProductCard } from '../../components/ProductCard/ProductCard';
+import { useManufacturers } from '../../Hooks/useManufacturers';
 import './CatalogPage.css';
 
 const SORT_OPTIONS = [
@@ -21,6 +22,8 @@ export function CatalogPage({
   onToggleWishlist,
   onAddToCart,
 }) {
+  const { manufacturers } = useManufacturers();
+
   const handleSortClick = (sortKey, defaultOrder) => {
     if (filters.sortBy === sortKey) {
       const nextOrder = filters.order === 'ASC' ? 'DESC' : 'ASC';
@@ -28,6 +31,18 @@ export function CatalogPage({
     } else {
       onSortChange?.(sortKey, defaultOrder);
     }
+  };
+
+  const activeQuery = (filters.q || '').trim().toLowerCase();
+
+  const handleManufacturerSelect = (manufacturerName) => {
+    if (!manufacturerName) {
+      onSearchChange?.('');
+      return;
+    }
+
+    const isSameManufacturer = activeQuery === manufacturerName.trim().toLowerCase();
+    onSearchChange?.(isSameManufacturer ? '' : manufacturerName);
   };
 
   return (
@@ -95,6 +110,41 @@ export function CatalogPage({
             })}
           </div>
         </div>
+
+        {/* Filtro rápido por fabricante */}
+        {manufacturers.length > 0 && (
+          <div className="catalog-manufacturers" role="group" aria-label="Filtrar por fabricante">
+            <span className="catalog-sort__label">Fabricante:</span>
+            <div className="catalog-sort__buttons">
+              <button
+                type="button"
+                className={`btn catalog-mfr-btn ${activeQuery === '' ? 'is-active' : ''}`}
+                onClick={() => handleManufacturerSelect('')}
+                aria-pressed={activeQuery === ''}
+              >
+                Todos
+              </button>
+
+              {manufacturers.map((mfr) => {
+                const name = mfr?.name || '';
+                if (!name) return null;
+                const isSelected = activeQuery === name.trim().toLowerCase();
+
+                return (
+                  <button
+                    key={mfr.id ?? name}
+                    type="button"
+                    className={`btn catalog-mfr-btn ${isSelected ? 'is-active' : ''}`}
+                    onClick={() => handleManufacturerSelect(name)}
+                    aria-pressed={isSelected}
+                  >
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Estados de carga, error o vacío */}
