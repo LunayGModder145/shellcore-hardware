@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getManufacturers } from '../Services/manufacturerService';
+import { getManufacturers } from '../services/manufacturerService';
 
 /**
  * Hook para obtener el listado de fabricantes desde la API.

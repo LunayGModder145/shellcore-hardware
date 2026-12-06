@@ -1,3 +1,4 @@
+import { Link, NavLink } from 'react-router-dom';
 import './Header.css';
 
 /**
@@ -13,7 +14,6 @@ import './Header.css';
 export function Header({
   cartCount = 0,
   wishlistCount = 0,
-  activeView = 'catalog',
   onGoCatalog,
   onOpenWishlist,
   onOpenCart,
@@ -21,52 +21,45 @@ export function Header({
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a
-          href="#top"
+        <Link
+          to="/"
           className="site-header__brand"
-          onClick={(e) => {
-            if (onGoCatalog) {
-              e.preventDefault();
-              onGoCatalog();
-            }
-          }}
+          onClick={() => onGoCatalog?.()}
         >
           <span>Shellcore Hardware</span>
           <span className="site-header__badge">Tech Store</span>
-        </a>
+        </Link>
 
-        <div className="site-header__actions">
-          <button
-            type="button"
-            className={`nav-pill ${activeView === 'catalog' ? 'is-active' : ''}`}
-            onClick={onGoCatalog}
-            aria-current={activeView === 'catalog' ? 'page' : undefined}
+        <nav className="site-header__actions" aria-label="Navegación principal">
+          <NavLink
+            to="/"
+            end
+            onClick={() => onGoCatalog?.()}
+            className={({ isActive }) => `nav-pill ${isActive ? 'is-active' : ''}`}
           >
             Catálogo
-          </button>
+          </NavLink>
 
-          <button
-            type="button"
-            className={`nav-pill ${activeView === 'wishlist' ? 'is-active' : ''}`}
-            onClick={onOpenWishlist}
-            aria-current={activeView === 'wishlist' ? 'page' : undefined}
+          <NavLink
+            to="/wishlist"
+            onClick={() => onOpenWishlist?.()}
+            className={({ isActive }) => `nav-pill ${isActive ? 'is-active' : ''}`}
             aria-label={`Lista de deseados con ${wishlistCount} productos`}
           >
             <span>Deseados</span>
             <span>({wishlistCount})</span>
-          </button>
+          </NavLink>
 
-          <button
-            type="button"
-            className={`cart-pill ${activeView === 'cart' ? 'is-active' : ''}`}
-            onClick={onOpenCart}
-            aria-current={activeView === 'cart' ? 'page' : undefined}
+          <NavLink
+            to="/cart"
+            onClick={() => onOpenCart?.()}
+            className={({ isActive }) => `cart-pill ${isActive ? 'is-active' : ''}`}
             aria-label={`Carrito con ${cartCount} artículos`}
           >
             <span>Carrito</span>
             <span>({cartCount})</span>
-          </button>
-        </div>
+          </NavLink>
+        </nav>
       </div>
     </header>
   );

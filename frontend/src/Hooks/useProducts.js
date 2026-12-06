@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getProducts } from '../Services/productService';
+import { getProducts } from '../services/productService';
 
 const INITIAL_PAGINATION = {
   page: 1,

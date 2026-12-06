@@ -1,19 +1,35 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useMatch, useNavigate } from 'react-router-dom';
 import { Header } from './components/Header/Header';
 import { Main } from './components/Main/Main';
 import { Footer } from './components/Footer/Footer';
-import { CatalogPage } from './Pages/CatalogPage/CatalogPage';
-import { ProductDetailPage } from './Pages/ProductDetailPage/ProductDetailPage';
-import { WishlistPage } from './Pages/WishlistPage/WishlistPage';
-import { CartPage } from './Pages/CartPage/CartPage';
-import { useProducts } from './Hooks/useProducts';
-import { useWishlist } from './Hooks/useWishlist';
-import { useCart } from './Hooks/useCart';
-import { useProductDetail } from './Hooks/useProductDetail';
+import { CatalogView } from './views/CatalogView/CatalogView';
+import { ProductDetailView } from './views/ProductDetailView/ProductDetailView';
+import { WishlistView } from './views/WishlistView/WishlistView';
+import { CartView } from './views/CartView/CartView';
+import { OrderReceiptView } from './views/OrderReceiptView/OrderReceiptView';
+import { useProducts } from './hooks/useProducts';
+import { useWishlist } from './hooks/useWishlist';
+import { useCart } from './hooks/useCart';
+import { useProductDetail } from './hooks/useProductDetail';
+
+const RECEIPT_STORAGE_KEY = 'shellcore_last_receipt';
+
+function loadStoredReceipt() {
+  try {
+    const raw = sessionStorage.getItem(RECEIPT_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 
 export function App() {
-  const [activeView, setActiveView] = useState('catalog');
-  const [selectedProductId, setSelectedProductId] = useState(null);
+  const navigate = useNavigate();
+  const productMatch = useMatch('/products/:id');
+  const detailProductId = productMatch?.params?.id ?? null;
+
+  const [lastReceipt, setLastReceipt] = useState(loadStoredReceipt);
 
   const {
     products,
@@ -53,99 +69,167 @@ export function App() {
     manufacturer: detailManufacturer,
     loading: detailLoading,
     error: detailError,
-  } = useProductDetail(activeView === 'detail' ? selectedProductId : null);
+  } = useProductDetail(detailProductId);
+
+  useEffect(() => {
+    try {
+      if (lastReceipt) {
+        sessionStorage.setItem(RECEIPT_STORAGE_KEY, JSON.stringify(lastReceipt));
+      }
+    } catch {
+      // Ignorar errores de almacenamiento en modos restringidos
+    }
+  }, [lastReceipt]);
+
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const handleSelectProduct = (productId) => {
-    setSelectedProductId(productId);
-    setActiveView('detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate(`/products/${productId}`);
+    scrollTop();
   };
 
   const handleGoCatalog = () => {
-    setActiveView('catalog');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate('/');
+    scrollTop();
   };
 
   const handleOpenWishlist = () => {
-    setActiveView('wishlist');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate('/wishlist');
+    scrollTop();
   };
 
   const handleOpenCart = () => {
-    setActiveView('cart');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate('/cart');
+    scrollTop();
   };
+
+  const handleOrderCreated = (createdOrder, receiptSnapshot) => {
+    const enrichedReceipt = {
+      ...receiptSnapshot,
+      orderId: createdOrder?.id ?? receiptSnapshot?.orderId ?? null,
+      customerName:
+        createdOrder?.customerName ||
+        createdOrder?.user?.fullName ||
+        receiptSnapshot?.customerName ||
+        'Cliente',
+      customerEmail:
+        createdOrder?.customerEmail ||
+        createdOrder?.user?.email ||
+        receiptSnapshot?.customerEmail ||
+        'tu correo',
+    };
+    setLastReceipt(enrichedReceipt);
+    navigate('/receipt');
+    scrollTop();
+  };
+
+  const effectiveOrder =
+    lastOrder ||
+    (lastReceipt?.orderId
+      ? {
+          id: lastReceipt.orderId,
+          customerName: lastReceipt.customerName,
+          customerEmail: lastReceipt.customerEmail,
+          total: lastReceipt.total,
+        }
+      : null);
 
   return (
     <div id="top" className="app-shell">
       <Header
         cartCount={totalItems}
         wishlistCount={wishlistCount}
-        activeView={activeView}
         onGoCatalog={handleGoCatalog}
         onOpenWishlist={handleOpenWishlist}
         onOpenCart={handleOpenCart}
       />
 
       <Main>
-        {activeView === 'catalog' && (
-          <CatalogPage
-            products={products}
-            pagination={pagination}
-            filters={filters}
-            loading={loading}
-            error={error}
-            onSearchChange={setSearchQuery}
-            onSortChange={setSorting}
-            onPageChange={setPage}
-            onSelectProduct={handleSelectProduct}
-            isWishlisted={isWishlisted}
-            onToggleWishlist={toggleWishlist}
-            onAddToCart={addItem}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <CatalogView
+                products={products}
+                pagination={pagination}
+                filters={filters}
+                loading={loading}
+                error={error}
+                onSearchChange={setSearchQuery}
+                onSortChange={setSorting}
+                onPageChange={setPage}
+                onSelectProduct={handleSelectProduct}
+                isWishlisted={isWishlisted}
+                onToggleWishlist={toggleWishlist}
+                onAddToCart={addItem}
+              />
+            }
           />
-        )}
 
-        {activeView === 'detail' && (
-          <ProductDetailPage
-            product={detailProduct}
-            manufacturer={detailManufacturer}
-            loading={detailLoading}
-            error={detailError}
-            isWishlisted={detailProduct ? isWishlisted(detailProduct.id) : false}
-            onBackToCatalog={handleGoCatalog}
-            onToggleWishlist={toggleWishlist}
-            onAddToCart={addItem}
+          <Route
+            path="/products/:id"
+            element={
+              <ProductDetailView
+                product={detailProduct}
+                manufacturer={detailManufacturer}
+                loading={detailLoading}
+                error={detailError}
+                isWishlisted={detailProduct ? isWishlisted(detailProduct.id) : false}
+                onBackToCatalog={handleGoCatalog}
+                onToggleWishlist={toggleWishlist}
+                onAddToCart={addItem}
+              />
+            }
           />
-        )}
 
-        {activeView === 'wishlist' && (
-          <WishlistPage
-            wishlistIds={wishlistIds}
-            isWishlisted={isWishlisted}
-            onToggleWishlist={toggleWishlist}
-            onClearWishlist={clearWishlist}
-            onAddToCart={addItem}
-            onSelectProduct={handleSelectProduct}
-            onBackToCatalog={handleGoCatalog}
+          <Route
+            path="/wishlist"
+            element={
+              <WishlistView
+                wishlistIds={wishlistIds}
+                isWishlisted={isWishlisted}
+                onToggleWishlist={toggleWishlist}
+                onClearWishlist={clearWishlist}
+                onAddToCart={addItem}
+                onSelectProduct={handleSelectProduct}
+                onBackToCatalog={handleGoCatalog}
+              />
+            }
           />
-        )}
 
-        {activeView === 'cart' && (
-          <CartPage
-            items={cartItems}
-            totalItems={totalItems}
-            subtotal={subtotal}
-            submitting={submitting}
-            submitError={submitError}
-            lastOrder={lastOrder}
-            onUpdateQuantity={updateQuantity}
-            onRemoveItem={removeItem}
-            onClearCart={clearCart}
-            onSubmitOrder={submitOrder}
-            onSelectProduct={handleSelectProduct}
-            onBackToCatalog={handleGoCatalog}
+          <Route
+            path="/cart"
+            element={
+              <CartView
+                items={cartItems}
+                totalItems={totalItems}
+                subtotal={subtotal}
+                submitting={submitting}
+                submitError={submitError}
+                onUpdateQuantity={updateQuantity}
+                onRemoveItem={removeItem}
+                onClearCart={clearCart}
+                onOrderCreated={handleOrderCreated}
+                onSubmitOrder={submitOrder}
+                onSelectProduct={handleSelectProduct}
+                onBackToCatalog={handleGoCatalog}
+              />
+            }
           />
-        )}
+
+          <Route
+            path="/receipt"
+            element={
+              <OrderReceiptView
+                order={effectiveOrder}
+                receipt={lastReceipt}
+                onBackToCatalog={handleGoCatalog}
+              />
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </Main>
 
       <Footer />

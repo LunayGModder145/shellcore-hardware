@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getProductById } from '../../Services/productService';
+import { getProductById } from '../../services/productService';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
-import './WishlistPage.css';
+import './WishlistView.css';
 
-export function WishlistPage({
+export function WishlistView({
   wishlistIds = [],
   isWishlisted,
   onToggleWishlist,
@@ -139,4 +139,4 @@ export function WishlistPage({
   );
 }
 
-export default WishlistPage;
+export default WishlistView;

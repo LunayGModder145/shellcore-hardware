@@ -1,6 +1,6 @@
 import { ProductCard } from '../../components/ProductCard/ProductCard';
-import { useManufacturers } from '../../Hooks/useManufacturers';
-import './CatalogPage.css';
+import { useManufacturers } from '../../hooks/useManufacturers';
+import './CatalogView.css';
 
 const SORT_OPTIONS = [
   { key: 'relevance', label: 'Relevancia', defaultOrder: 'DESC' },
@@ -8,7 +8,7 @@ const SORT_OPTIONS = [
   { key: 'name', label: 'Nombre', defaultOrder: 'ASC' },
 ];
 
-export function CatalogPage({
+export function CatalogView({
   products = [],
   pagination = { page: 1, totalPages: 1, totalItems: 0 },
   filters = { q: '', sortBy: 'relevance', order: 'DESC' },
@@ -221,3 +221,4 @@ export function CatalogPage({
     </section>
   );
 }
+

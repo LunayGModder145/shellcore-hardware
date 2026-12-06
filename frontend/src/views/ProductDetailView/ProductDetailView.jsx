@@ -1,4 +1,4 @@
-import './ProductDetailPage.css';
+import './ProductDetailView.css';
 
 /**
  * Formatea el campo JSONB `specs` para mostrarlo en una tabla/lista legible.
@@ -34,7 +34,7 @@ function formatSpecsEntries(specs) {
   return [];
 }
 
-export function ProductDetailPage({
+export function ProductDetailView({
   product,
   manufacturer,
   loading = false,
@@ -188,4 +188,4 @@ export function ProductDetailPage({
   );
 }
 
-export default ProductDetailPage;
+export default ProductDetailView;

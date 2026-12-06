@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { getProductById } from '../Services/productService';
-import { getManufacturerById } from '../Services/manufacturerService';
+import { getProductById } from '../services/productService';
+import { getManufacturerById } from '../services/manufacturerService';
 
 /**
  * Hook para obtener un producto por ID junto con la información de su fabricante.
