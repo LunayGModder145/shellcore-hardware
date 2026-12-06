@@ -62,7 +62,7 @@ export function useCart() {
   );
 
   const submitOrder = useCallback(
-    async ({ customerName, customerEmail }) => {
+    async ({ customerName, customerEmail, userId = 1 }) => {
       if (items.length === 0) {
         setSubmitError('El carrito está vacío.');
         return null;
@@ -73,6 +73,7 @@ export function useCart() {
 
       try {
         const orderPayload = {
+          userId,
           customerName,
           customerEmail,
           items: items.map((entry) => ({

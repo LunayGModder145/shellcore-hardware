@@ -5,6 +5,7 @@ import { Footer } from './components/Footer/Footer';
 import { CatalogPage } from './Pages/CatalogPage/CatalogPage';
 import { ProductDetailPage } from './Pages/ProductDetailPage/ProductDetailPage';
 import { WishlistPage } from './Pages/WishlistPage/WishlistPage';
+import { CartPage } from './Pages/CartPage/CartPage';
 import { useProducts } from './Hooks/useProducts';
 import { useWishlist } from './Hooks/useWishlist';
 import { useCart } from './Hooks/useCart';
@@ -33,7 +34,19 @@ export function App() {
     clearWishlist,
   } = useWishlist();
 
-  const { totalItems, addItem } = useCart();
+  const {
+    items: cartItems,
+    totalItems,
+    subtotal,
+    submitting,
+    submitError,
+    lastOrder,
+    addItem,
+    updateQuantity,
+    removeItem,
+    clearCart,
+    submitOrder,
+  } = useCart();
 
   const {
     product: detailProduct,
@@ -58,6 +71,11 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCart = () => {
+    setActiveView('cart');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div id="top" className="app-shell">
       <Header
@@ -66,7 +84,7 @@ export function App() {
         activeView={activeView}
         onGoCatalog={handleGoCatalog}
         onOpenWishlist={handleOpenWishlist}
-        onOpenCart={() => console.log('Abrir carrito (siguiente tarjeta)')}
+        onOpenCart={handleOpenCart}
       />
 
       <Main>
@@ -107,6 +125,23 @@ export function App() {
             onToggleWishlist={toggleWishlist}
             onClearWishlist={clearWishlist}
             onAddToCart={addItem}
+            onSelectProduct={handleSelectProduct}
+            onBackToCatalog={handleGoCatalog}
+          />
+        )}
+
+        {activeView === 'cart' && (
+          <CartPage
+            items={cartItems}
+            totalItems={totalItems}
+            subtotal={subtotal}
+            submitting={submitting}
+            submitError={submitError}
+            lastOrder={lastOrder}
+            onUpdateQuantity={updateQuantity}
+            onRemoveItem={removeItem}
+            onClearCart={clearCart}
+            onSubmitOrder={submitOrder}
             onSelectProduct={handleSelectProduct}
             onBackToCatalog={handleGoCatalog}
           />
