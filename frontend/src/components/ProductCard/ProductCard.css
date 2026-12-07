@@ -1,3 +1,4 @@
+/* Tarjeta de producto con imagen, textos y botones alineados al pie */
 .product-card {
   display: flex;
   flex-direction: column;
@@ -98,6 +99,7 @@
   overflow: hidden;
 }
 
+/* Empuja el footer de la tarjeta hacia abajo para que las filas queden parejas */
 .product-card__footer {
   margin-top: auto;
   padding-top: 0.75rem;

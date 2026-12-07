@@ -1,7 +1,7 @@
 import { apiRequest } from './apiClient';
 
 /**
- * Obtiene todos los fabricantes disponibles.
+ * Trae todos los fabricantes.
  * @param {AbortSignal} [signal]
  * @returns {Promise<Array<object>>}
  */
@@ -11,7 +11,7 @@ export async function getManufacturers(signal) {
 }
 
 /**
- * Obtiene un fabricante por su ID.
+ * Trae un fabricante por id.
  * @param {number|string} id
  * @param {AbortSignal} [signal]
  * @returns {Promise<object>}

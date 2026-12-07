@@ -2,8 +2,8 @@ const RAW_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
 const API_BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
 
 /**
- * Construye una URL completa hacia el backend con query params opcionales.
- * @param {string} endpoint - Ruta relativa (ej. '/products').
+ * Monta la URL completa del endpoint y agrega solo los query params que tengan valor.
+ * @param {string} endpoint
  * @param {Record<string, string|number|undefined|null>} [params]
  * @returns {string}
  */
@@ -21,7 +21,7 @@ function buildUrl(endpoint, params = {}) {
 }
 
 /**
- * Realiza una petición HTTP a la API y devuelve el JSON parseado.
+ * Hace la petición a la API, maneja errores de red/HTTP y devuelve el JSON si lo hay.
  * @param {string} endpoint
  * @param {object} [options]
  * @param {string} [options.method='GET']

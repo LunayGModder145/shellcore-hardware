@@ -10,11 +10,13 @@ const Manufacturer = sequelize.define('Manufacturer', {
     primaryKey: true,
     autoIncrement: true,
   },
+  // Nombre único del fabricante (ej. NVIDIA, Rode Microphones)
   name: {
     type: DataTypes.STRING,
     allowNull: false,
     unique: true,
   },
+  // Identificador fiscal único
   cif: {
     type: DataTypes.STRING,
     allowNull: false,

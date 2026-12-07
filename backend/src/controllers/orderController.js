@@ -4,6 +4,9 @@ const orderService = require('../services/orderService');
  * Controlador HTTP para las operaciones de pedidos y checkout simulado.
  */
 class OrderController {
+  /**
+   * @param {object} [service] - Servicio de pedidos (inyectable para tests).
+   */
   constructor(service = orderService) {
     this.service = service;
     this.create = this.create.bind(this);
@@ -23,6 +26,7 @@ class OrderController {
       const body = req.body || {};
       const customer = body.customer || body.user || {};
 
+      // Normaliza distintos nombres de campos que pueden llegar desde el cliente o tests
       const payload = {
         ...body,
         customerName:
@@ -44,7 +48,7 @@ class OrderController {
    * Lista los pedidos existentes.
    * @param {import('express').Request} req - Petición Express.
    * @param {import('express').Response} res - Respuesta Express.
-   * @param {import('express').NextFunction} next - Middleware de errores.
+   * @param {import('express').NextFunction} next - Middleware de manejo de errores.
    * @returns {Promise<void>}
    */
   async list(req, res, next) {

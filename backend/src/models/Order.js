@@ -12,6 +12,7 @@ const Order = sequelize.define(
       primaryKey: true,
       autoIncrement: true,
     },
+    // Código legible o identificador único del pedido
     orderNumber: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -21,6 +22,7 @@ const Order = sequelize.define(
       type: DataTypes.INTEGER,
       allowNull: false,
     },
+    // Snapshot de los artículos comprados al momento del checkout
     items: {
       type: DataTypes.JSONB,
       allowNull: false,

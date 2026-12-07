@@ -1,5 +1,5 @@
 /**
- * Error operacional controlado para respuestas HTTP (400, 404, etc.).
+ * Error operacional controlado para devolver códigos y mensajes HTTP claros.
  */
 class AppError extends Error {
   /**
@@ -26,7 +26,7 @@ function notFoundHandler(req, res, next) {
 }
 
 /**
- * Middleware centralizado de manejo de errores.
+ * Middleware centralizado de manejo de errores; oculta el stack en producción para errores controlados.
  * @param {Error & { statusCode?: number, isOperational?: boolean }} err
  * @param {import('express').Request} req
  * @param {import('express').Response} res

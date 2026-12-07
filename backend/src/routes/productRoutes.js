@@ -3,6 +3,8 @@ const productController = require('../controllers/productController');
 
 const router = Router();
 
+// Rutas del catálogo de productos (paginación, filtros, ordenación y detalle)
+
 /**
  * @openapi
  * /api/products:

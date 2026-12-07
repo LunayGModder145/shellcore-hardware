@@ -1,3 +1,4 @@
+/* Cabecera fija arriba con marca y píldoras de navegación */
 .site-header {
     position: sticky;
     top: 0;
@@ -83,6 +84,7 @@
   background-color: rgba(255, 255, 255, 0.14);
 }
 
+/* Estado activo para la ruta actual */
 .nav-pill.is-active,
 .cart-pill.is-active {
   background-color: var(--color-bg-surface);

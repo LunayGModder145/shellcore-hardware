@@ -14,6 +14,7 @@ const Product = sequelize.define('Product', {
     type: DataTypes.STRING,
     allowNull: false,
   },
+  // Puntuación usada para ordenar por relevancia en el catálogo
   relevance: {
     type: DataTypes.INTEGER,
     allowNull: false,
@@ -31,6 +32,7 @@ const Product = sequelize.define('Product', {
     type: DataTypes.TEXT,
     allowNull: false,
   },
+  // Especificaciones técnicas flexibles almacenadas como JSONB en Postgres
   specs: {
     type: DataTypes.JSONB,
     allowNull: true,
@@ -39,6 +41,7 @@ const Product = sequelize.define('Product', {
     type: DataTypes.STRING,
     allowNull: true,
   },
+  // Clave foránea hacia el fabricante dueño del producto
   manufacturerId: {
     type: DataTypes.INTEGER,
     allowNull: false,

@@ -1,6 +1,7 @@
 const path = require('path');
 const swaggerJsdoc = require ('swagger-jsdoc');
 
+// Configuración OpenAPI y esquemas reutilizables para documentar los endpoints desde routes/*.js
 const options = {
   definition: {
     openapi: '3.0.3',

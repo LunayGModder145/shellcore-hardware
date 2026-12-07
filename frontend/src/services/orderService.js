@@ -1,7 +1,7 @@
 import { apiRequest } from './apiClient';
 
 /**
- * Crea un pedido en el backend.
+ * Envía un pedido nuevo al backend.
  * @param {{
  *   customerName: string,
  *   customerEmail: string,
@@ -20,7 +20,7 @@ export async function createOrder(orderPayload, signal) {
 }
 
 /**
- * Lista los pedidos registrados.
+ * Trae la lista de pedidos guardados.
  * @param {AbortSignal} [signal]
  * @returns {Promise<Array<object>>}
  */

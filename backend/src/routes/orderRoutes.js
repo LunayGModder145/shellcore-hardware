@@ -3,6 +3,8 @@ const orderController = require('../controllers/orderController');
 
 const router = Router();
 
+// Rutas de pedidos y checkout simulado
+
 /**
  * @openapi
  * /api/orders:

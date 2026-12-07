@@ -1,3 +1,4 @@
+/* Pie de página anclado al fondo gracias a margin-top: auto */
 .site-footer {
   background-color: var(--color-bg-surface);
   border-top: 1px solid var(--color-border);

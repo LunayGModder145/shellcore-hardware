@@ -2,7 +2,7 @@ import { formatEur } from '../../utils/formatCurrency';
 import './ProductCard.css';
 
 /**
- * Tarjeta de producto para el catálogo o la lista de deseados.
+ * Tarjeta de producto con acceso al detalle, deseados y carrito.
  * @param {object} props
  * @param {object} props.product
  * @param {boolean} [props.isWishlisted=false]

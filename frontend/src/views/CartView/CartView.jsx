@@ -9,7 +9,7 @@ const SHIPPING_OPTIONS = [
 ];
 
 /**
- * Vista de carrito activo y formulario de checkout simulado.
+ * Carrito de compra con cantidades, tipo de envío simulado y formulario de checkout.
  * @param {object} props
  * @param {Array<{ product: object, quantity: number }>} [props.items=[]]
  * @param {number} [props.totalItems=0]
@@ -51,6 +51,7 @@ export function CartView({
 
   const estimatedTotal = Number(subtotal || 0) + selectedShipping.fee;
 
+  // Valida campos del formulario antes de enviar el pedido simulado
   const handleCheckoutSubmit = async (e) => {
     e.preventDefault();
     setValidationError(null);
@@ -93,6 +94,7 @@ export function CartView({
       return;
     }
 
+    // Guarda una copia de los datos del pedido porque el carrito se limpia al confirmar
     const receiptSnapshot = {
       customerName: trimmedName,
       customerEmail: trimmedEmail,
@@ -355,5 +357,3 @@ export function CartView({
     </section>
   );
 }
-
-export default CartView;

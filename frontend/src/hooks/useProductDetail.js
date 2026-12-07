@@ -3,8 +3,9 @@ import { getProductById } from '../services/productService';
 import { getManufacturerById } from '../services/manufacturerService';
 
 /**
- * Hook para obtener un producto por ID junto con la información de su fabricante.
+ * Busca un producto por id y, si tiene fabricante asociado, trae también sus datos.
  * @param {number|string|null|undefined} productId
+ * @returns {{ product: object|null, manufacturer: object|null, loading: boolean, error: string|null }}
  */
 export function useProductDetail(productId) {
   const [state, setState] = useState({
@@ -43,6 +44,7 @@ export function useProductDetail(productId) {
         });
       } finally {
         if (isActive) {
+          // Marca qué id terminó de cargarse para derivar loading sin parpadeos
           setLoadedId(productId);
         }
       }

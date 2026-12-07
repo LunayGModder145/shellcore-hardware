@@ -3,6 +3,17 @@ import { getProductById } from '../../services/productService';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
 import './WishlistView.css';
 
+/**
+ * Vista de lista de deseados: consulta los productos guardados por id y permite gestionarlos.
+ * @param {object} props
+ * @param {Array<number|string>} [props.wishlistIds=[]]
+ * @param {(productId: number|string) => boolean} [props.isWishlisted]
+ * @param {(productId: number|string) => void} [props.onToggleWishlist]
+ * @param {() => void} [props.onClearWishlist]
+ * @param {(product: object) => void} [props.onAddToCart]
+ * @param {(productId: number|string) => void} [props.onSelectProduct]
+ * @param {() => void} [props.onBackToCatalog]
+ */
 export function WishlistView({
   wishlistIds = [],
   isWishlisted,
@@ -30,6 +41,7 @@ export function WishlistView({
 
     async function loadWishlistProducts() {
       try {
+        // Ignora fallos puntuales de un id para no tumbar toda la lista
         const results = await Promise.all(
           wishlistIds.map((id) =>
             getProductById(id, controller.signal).catch(() => null)
@@ -138,5 +150,3 @@ export function WishlistView({
     </section>
   );
 }
-
-export default WishlistView;

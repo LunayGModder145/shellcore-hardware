@@ -11,7 +11,7 @@ const INITIAL_PAGINATION = {
 };
 
 /**
- * Hook para consultar y controlar el catálogo de productos desde la API.
+ * Maneja la consulta paginada del catálogo, búsqueda, orden y recarga.
  * @param {object} [initialFilters]
  * @param {number} [initialFilters.page=1]
  * @param {'relevance'|'price'|'name'} [initialFilters.sortBy='relevance']

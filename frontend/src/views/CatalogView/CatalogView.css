@@ -1,9 +1,11 @@
+/* Contenedor principal del catálogo */
 .catalog-page {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
+/* Barra superior con buscador, ordenación y filtro de fabricantes */
 .catalog-toolbar {
   padding: 1rem;
   display: flex;
@@ -29,6 +31,7 @@
   color: var(--color-text-muted, #4b5563);
 }
 
+/* Campo de búsqueda y botón de limpiar */
 .catalog-search {
   display: flex;
   gap: 0.5rem;
@@ -49,6 +52,7 @@
   border-color: var(--color-brand-green, #15803d);
 }
 
+/* Botonera de ordenación alternante */
 .catalog-sort {
   display: flex;
   flex-direction: column;
@@ -76,6 +80,7 @@
   font-weight: 600;
 }
 
+/* Filtro rápido por fabricante */
 .catalog-manufacturers {
   display: flex;
   flex-direction: column;
@@ -91,6 +96,7 @@
   font-weight: 600;
 }
 
+/* Mensajes de cargando, vacío o error */
 .catalog-state {
   padding: 2rem 1rem;
   text-align: center;
@@ -103,6 +109,7 @@
   background: #fef2f2;
 }
 
+/* Barra de paginación inferior */
 .catalog-pagination {
   padding: 0.85rem 1rem;
   display: flex;
@@ -116,6 +123,7 @@
   color: var(--color-text-main, #111827);
 }
 
+/* Texto oculto visualmente pero accesible para lectores de pantalla */
 .sr-only {
   position: absolute;
   width: 1px;

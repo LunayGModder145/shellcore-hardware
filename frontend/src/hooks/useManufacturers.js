@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { getManufacturers } from '../services/manufacturerService';
 
 /**
- * Hook para obtener el listado de fabricantes desde la API.
+ * Carga la lista de fabricantes y expone estado de carga y error.
+ * @returns {{ manufacturers: Array<object>, loading: boolean, error: string|null }}
  */
 export function useManufacturers() {
   const [manufacturers, setManufacturers] = useState([]);
@@ -34,6 +35,7 @@ export function useManufacturers() {
     loadManufacturers();
 
     return () => {
+      // Evita actualizar estado si el componente se desmonta o cambia
       isActive = false;
       controller.abort();
     };

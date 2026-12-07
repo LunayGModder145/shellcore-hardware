@@ -2,7 +2,7 @@ import { formatEur } from '../../utils/formatCurrency';
 import './ProductDetailView.css';
 
 /**
- * Formatea el campo JSONB `specs` para mostrarlo en una lista legible.
+ * Convierte el campo specs (JSONB o string/array) en pares etiqueta/valor para mostrar.
  * @param {unknown} specs
  * @returns {Array<{ label: string, value: string }>}
  */
@@ -36,7 +36,7 @@ function formatSpecsEntries(specs) {
 }
 
 /**
- * Vista de detalle de un producto y los datos de su fabricante.
+ * Ficha de producto con especificaciones técnicas, acciones y datos del fabricante.
  * @param {object} props
  * @param {object|null} props.product
  * @param {object|null} props.manufacturer
@@ -193,5 +193,3 @@ export function ProductDetailView({
     </section>
   );
 }
-
-export default ProductDetailView;

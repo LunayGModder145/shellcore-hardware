@@ -1,6 +1,16 @@
 import { Link, NavLink } from 'react-router-dom';
 import './Header.css';
 
+/**
+ * Cabecera con marca y enlaces a inicio, catálogo, deseados y carrito.
+ * @param {object} props
+ * @param {number} [props.cartCount=0]
+ * @param {number} [props.wishlistCount=0]
+ * @param {() => void} [props.onGoHome]
+ * @param {() => void} [props.onGoCatalog]
+ * @param {() => void} [props.onOpenWishlist]
+ * @param {() => void} [props.onOpenCart]
+ */
 export function Header({
   cartCount = 0,
   wishlistCount = 0,

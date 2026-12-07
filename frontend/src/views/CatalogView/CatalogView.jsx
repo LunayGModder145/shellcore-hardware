@@ -8,6 +8,22 @@ const SORT_OPTIONS = [
   { key: 'name', label: 'Nombre', defaultOrder: 'ASC' },
 ];
 
+/**
+ * Catálogo con búsqueda, ordenación alternante, filtro por fabricante y paginación.
+ * @param {object} props
+ * @param {Array<object>} [props.products=[]]
+ * @param {{ page: number, totalPages: number, totalItems: number }} [props.pagination]
+ * @param {{ q?: string, sortBy?: string, order?: string }} [props.filters]
+ * @param {boolean} [props.loading=false]
+ * @param {string|null} [props.error=null]
+ * @param {(query: string) => void} [props.onSearchChange]
+ * @param {(sortBy: string, order: string) => void} [props.onSortChange]
+ * @param {(page: number) => void} [props.onPageChange]
+ * @param {(productId: number|string) => void} [props.onSelectProduct]
+ * @param {(productId: number|string) => boolean} [props.isWishlisted]
+ * @param {(productId: number|string) => void} [props.onToggleWishlist]
+ * @param {(product: object) => void} [props.onAddToCart]
+ */
 export function CatalogView({
   products = [],
   pagination = { page: 1, totalPages: 1, totalItems: 0 },
@@ -24,6 +40,7 @@ export function CatalogView({
 }) {
   const { manufacturers } = useManufacturers();
 
+  // Si ya está ordenado por ese campo, invierte la dirección; si no, usa la por defecto
   const handleSortClick = (sortKey, defaultOrder) => {
     if (filters.sortBy === sortKey) {
       const nextOrder = filters.order === 'ASC' ? 'DESC' : 'ASC';
@@ -35,6 +52,7 @@ export function CatalogView({
 
   const activeQuery = (filters.q || '').trim().toLowerCase();
 
+  // Pulsar de nuevo el mismo fabricante limpia el filtro
   const handleManufacturerSelect = (manufacturerName) => {
     if (!manufacturerName) {
       onSearchChange?.('');

@@ -1,9 +1,11 @@
+/* Contenedor principal del carrito y checkout */
 .cart-page {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
+/* Cabecera con contador de unidades y botones de navegación/vaciado */
 .cart-header {
   padding: 1rem;
   display: flex;
@@ -28,6 +30,7 @@
   gap: 0.5rem;
 }
 
+/* Acciones de eliminar/vaciar en tono rojizo */
 .cart-clear-btn,
 .cart-item__remove {
   color: #b91c1c;
@@ -59,6 +62,7 @@
   gap: 0.75rem;
 }
 
+/* Estructura de artículos a la izquierda y resumen/checkout a la derecha */
 .cart-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -71,6 +75,7 @@
   gap: 0.9rem;
 }
 
+/* Tarjeta de cada producto dentro del carrito */
 .cart-item {
   padding: 1rem;
   display: flex;
@@ -112,6 +117,7 @@
   color: var(--color-text-muted, #4b5563);
 }
 
+/* Controles de cantidad (- / +), importe de línea y quitar */
 .cart-item__controls {
   display: flex;
   flex-wrap: wrap;
@@ -142,6 +148,7 @@
   font-size: 1.05rem;
 }
 
+/* Panel lateral de envío, totales y formulario simulado */
 .cart-summary {
   padding: 1.25rem;
   display: flex;
@@ -154,6 +161,7 @@
   font-size: 1.15rem;
 }
 
+/* Selector de tipo de envío y tiempo de simulación */
 .cart-shipping {
   display: flex;
   flex-direction: column;
@@ -190,6 +198,7 @@
   color: var(--color-text-muted, #4b5563);
 }
 
+/* Desglose de subtotal, envío y total final */
 .cart-totals {
   border-top: 1px solid var(--color-border, #e5e7eb);
   border-bottom: 1px solid var(--color-border, #e5e7eb);
@@ -212,6 +221,7 @@
   color: var(--color-brand-green-hover, #166534);
 }
 
+/* Campos del formulario de checkout */
 .cart-form {
   display: flex;
   flex-direction: column;
@@ -267,6 +277,7 @@
   }
 }
 
+/* Dos columnas y resumen pegajoso en pantallas grandes */
 @media (min-width: 960px) {
   .cart-layout {
     grid-template-columns: 1.35fr 0.9fr;

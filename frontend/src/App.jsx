@@ -16,6 +16,10 @@ import { useProductDetail } from './hooks/useProductDetail';
 
 const RECEIPT_STORAGE_KEY = 'shellcore_last_receipt';
 
+/**
+ * Recupera el último recibo guardado en sessionStorage para sobrevivir a recargas en /receipt.
+ * @returns {object|null}
+ */
 function loadStoredReceipt() {
   try {
     const raw = sessionStorage.getItem(RECEIPT_STORAGE_KEY);
@@ -25,6 +29,9 @@ function loadStoredReceipt() {
   }
 }
 
+/**
+ * Componente raíz de la SPA: conecta hooks globales, rutas y navegación principal.
+ */
 export function App() {
   const navigate = useNavigate();
   const productMatch = useMatch('/products/:id');
@@ -117,6 +124,7 @@ export function App() {
     scrollTop();
   };
 
+  /** Combina la respuesta del pedido con el snapshot del carrito y navega al recibo. */
   const handleOrderCreated = (createdOrder, receiptSnapshot) => {
     const enrichedReceipt = {
       ...receiptSnapshot,
@@ -137,6 +145,7 @@ export function App() {
     scrollTop();
   };
 
+  // Permite mostrar el recibo aunque se haya recargado la vista tras crear el pedido
   const effectiveOrder =
     lastOrder ||
     (lastReceipt?.orderId

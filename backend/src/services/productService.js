@@ -11,14 +11,18 @@ const ALLOWED_SORT_FIELDS = {
 
 /**
  * Servicio encargado de la lógica de negocio, filtrado, paginación y consulta de productos.
-*/
+ */
 class ProductService {
-    constructor(productModel = Product, manufacturerModel = Manufacturer) {
-        this.Product = productModel
-        this.Manufacturer = manufacturerModel
-    }
+  /**
+   * @param {object} [productModel] - Modelo Sequelize de productos.
+   * @param {object} [manufacturerModel] - Modelo Sequelize de fabricantes.
+   */
+  constructor(productModel = Product, manufacturerModel = Manufacturer) {
+    this.Product = productModel
+    this.Manufacturer = manufacturerModel
+  }
 
-/**
+  /**
    * Lista productos de forma paginada (10 por página) con búsqueda y ordenación.
    * @param {object} [options={}] - Opciones de consulta.
    * @param {number|string} [options.page=1] - Número de página (>= 1).
@@ -27,10 +31,9 @@ class ProductService {
    * @param {string} [options.q=''] - Término de búsqueda por nombre de producto o fabricante.
    * @returns {Promise<object>} Objeto con `data`, `pagination`, `sort` y `query`.
    * @throws {AppError} Si `page`, `sortBy` u `order` tienen valores inválidos (400).
-*/
-
-    async listProducts({ page = 1, sortBy = 'relevance', order = 'DESC', q = '', } = {}) {
-        const parsedPage = Number.parseInt(page, 10);
+   */
+  async listProducts({ page = 1, sortBy = 'relevance', order = 'DESC', q = '', } = {}) {
+    const parsedPage = Number.parseInt(page, 10);
     if (!Number.isInteger(parsedPage) || parsedPage < 1) {
       throw new AppError('El parámetro "page" debe ser un entero mayor o igual a 1', 400);
     }
@@ -51,6 +54,7 @@ class ProductService {
     const trimmedQuery = String(q || '').trim();
     const where = {};
 
+    // Busca coincidencias insensibles a mayúsculas en nombre del producto o fabricante
     if (trimmedQuery) {
       where[Op.or] = [
         { name: { [Op.iLike]: `%${trimmedQuery}%` } },
@@ -99,13 +103,12 @@ class ProductService {
     };
   }
 
-/**
+  /**
    * Obtiene el detalle completo de un producto por su ID junto con su fabricante.
    * @param {number|string} id - Identificador numérico positivo del producto.
    * @returns {Promise<object>} Instancia del producto con datos del fabricante.
    * @throws {AppError} Si el ID no es válido (400) o el producto no existe (404).
-*/
-
+   */
   async getProductById(id) {
     const parsedId = Number.parseInt(id, 10);
     if (!Number.isInteger(parsedId) || parsedId < 1) {

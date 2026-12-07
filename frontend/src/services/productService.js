@@ -1,7 +1,7 @@
 import { apiRequest } from './apiClient';
 
 /**
- * Obtiene el listado paginado, filtrado y ordenado de productos.
+ * Pide productos paginados según página, orden y búsqueda.
  * @param {object} [filters]
  * @param {number} [filters.page=1]
  * @param {'relevance'|'price'|'name'} [filters.sortBy='relevance']
@@ -30,7 +30,7 @@ export async function getProducts({ page = 1, sortBy = 'relevance', order = 'DES
 }
 
 /**
- * Obtiene el detalle de un producto por su ID.
+ * Trae un producto por id.
  * @param {number|string} id
  * @param {AbortSignal} [signal]
  * @returns {Promise<object>}

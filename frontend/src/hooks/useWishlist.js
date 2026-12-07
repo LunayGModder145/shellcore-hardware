@@ -2,6 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'shellcore_wishlist_ids';
 
+/**
+ * Lee los ids guardados en localStorage sin romper si el JSON está corrupto.
+ * @returns {Array<number|string>}
+ */
 function readInitialWishlist() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -14,7 +18,7 @@ function readInitialWishlist() {
 }
 
 /**
- * Hook para gestionar la lista de deseados del usuario en localStorage.
+ * Guarda y gestiona los ids de productos favoritos en localStorage.
  */
 export function useWishlist() {
   const [wishlistIds, setWishlistIds] = useState(readInitialWishlist);

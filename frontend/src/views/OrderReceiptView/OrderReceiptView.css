@@ -1,3 +1,4 @@
+/* Contenedor centrado de la confirmación y el ticket */
 .cart-receipt-wrapper {
   display: flex;
   flex-direction: column;
@@ -5,6 +6,7 @@
   gap: 1rem;
 }
 
+/* Cabecera verde de pedido confirmado */
 .cart-receipt-hero {
   width: 100%;
   background: var(--color-brand-green-soft, #dcfce7);
@@ -41,6 +43,7 @@
   color: #374151;
 }
 
+/* Cuerpo del ticket con barra de progreso y desglose */
 .cart-ticket {
   position: relative;
   width: 100%;
@@ -74,6 +77,7 @@
   transition: width 0.4s ease;
 }
 
+/* Listado de artículos comprados y desglose de impuestos */
 .cart-ticket__section-title {
   margin: 0.25rem 0 0;
   font-size: 0.95rem;
@@ -112,6 +116,7 @@
   color: var(--color-text-muted, #6b7280);
 }
 
+/* Línea punteada con muescas laterales tipo ticket */
 .cart-ticket__divider {
   position: relative;
   border-top: 2px dashed #d1d5db;
@@ -138,6 +143,7 @@
   right: -10px;
 }
 
+/* Total final y botones de acción */
 .cart-ticket__total-row {
   display: flex;
   justify-content: space-between;
@@ -170,6 +176,7 @@
   background-color: #15803d;
 }
 
+/* Modal de agradecimiento al completar el despacho */
 .receipt-modal-backdrop {
   position: fixed;
   inset: 0;

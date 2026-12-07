@@ -8,6 +8,11 @@ const CUSTOMER_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * Servicio encargado de validar, crear y consultar pedidos del checkout simulado.
  */
 class OrderService {
+  /**
+   * @param {object} [orderModel] - Modelo Sequelize de pedidos.
+   * @param {object} [productModel] - Modelo Sequelize de productos.
+   * @param {object} [userModel] - Modelo Sequelize de usuarios/clientes.
+   */
   constructor(orderModel = Order, productModel = Product, userModel = User) {
     this.Order = orderModel;
     this.Product = productModel;
@@ -57,7 +62,6 @@ class OrderService {
     shippingAddress,
     address,
   } = {}) {
-    
     if (userId !== undefined && userId !== null && userId !== '') {
       const parsedUserId = Number.parseInt(userId, 10);
       if (!Number.isInteger(parsedUserId) || parsedUserId < 1) {
@@ -94,6 +98,7 @@ class OrderService {
       throw new AppError('El correo electrónico del cliente no tiene un formato válido', 400);
     }
 
+    // Reutiliza el usuario si ya existe por email y actualiza datos básicos si cambiaron
     const existingUser = await this.User.findOne({ where: { email: resolvedEmail } });
     if (existingUser) {
       const updates = {};
@@ -108,8 +113,8 @@ class OrderService {
       }
       return existingUser.id;
     }
-  
-    const createdUser = await this.User.create({      
+
+    const createdUser = await this.User.create({
       fullName: resolvedName,
       email: resolvedEmail,
       shippingAddress: resolvedAddress,
@@ -133,7 +138,6 @@ class OrderService {
    * @returns {Promise<object>} Pedido creado.
    * @throws {AppError} Si los datos son inválidos (400) o algún producto/usuario no existe (400/404).
    */
-
   async createOrder({
     items,
     userId,
@@ -145,7 +149,6 @@ class OrderService {
     shippingAddress,
     address,
   } = {}) {
-    
     if (!Array.isArray(items) || items.length === 0) {
       throw new AppError('El pedido debe incluir al menos un artículo en "items"', 400);
     }
@@ -161,6 +164,7 @@ class OrderService {
       address,
     });
 
+    // Agrupa cantidades por productId por si el mismo producto viene repetido en items
     const normalizedQuantities = new Map();
     for (const item of items) {
       const productId = Number.parseInt(item?.productId, 10);
@@ -187,6 +191,7 @@ class OrderService {
       throw new AppError(`Productos no encontrados: ${missingIds.join(', ')}`, 404);
     }
 
+    // Recalcula precios y totales en backend a partir de la BD para no confiar en importes del cliente
     const productById = new Map(products.map((p) => [p.id, p]));
     let totalAmount = 0;
     const orderItems = [];

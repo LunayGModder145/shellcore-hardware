@@ -3,7 +3,7 @@ import { formatEur } from '../../utils/formatCurrency';
 import './OrderReceiptView.css';
 
 /**
- * Vista del recibo de pedido confirmado y simulación del temporizador de despacho.
+ * Recibo del pedido con desglose, cuenta atrás de despacho y modal al completarse.
  * @param {object} props
  * @param {object|null} [props.order=null]
  * @param {object|null} [props.receipt=null]
@@ -18,6 +18,7 @@ export function OrderReceiptView({
   const [countdownOffset, setCountdownOffset] = useState(0);
   const [showThankYouModal, setShowThankYouModal] = useState(false);
 
+  // Avanza el contador cada segundo hasta llegar al tiempo de envío simulado
   useEffect(() => {
     if (!order && !receipt) {
       return undefined;
@@ -168,14 +169,14 @@ export function OrderReceiptView({
           <div className="receipt-modal" onClick={(e) => e.stopPropagation()}>
             <span className="receipt-modal__badge">Shellcore Hardware</span>
             <h3 id="receipt-thankyou-title" className="receipt-modal__title">
-              ¡Muchas gracias por darle tu atención al proyecto!
+              ¡Muchas gracias por darle atención mi proyecto!
             </h3>
             <p className="receipt-modal__text">
-              Agradezco de corazón que hayas entrado, probado el flujo de compra y dedicado tu
-              tiempo a revisar este proyecto. Lo construí con muchas ganas para que se sintiera
-              como una tienda real de hardware y audio.
+              De verdad, gradezco de corazón que hayas entrado y dedicado tu
+              tiempo a revisar este proyecto. Lo desarrollé con mucha paciencia para que se sintiera
+              lo más cercano posible a una tienda real de hardware y audio, jeje.
             </p>
-            <p className="receipt-modal__signature">— Leo (Shellcore Hardware)</p>
+            <p className="receipt-modal__signature">—Atte: Leonardo Delgado / LunayGModder15 en Github</p>
             <button
               type="button"
               className="btn cart-primary-btn receipt-modal__close"

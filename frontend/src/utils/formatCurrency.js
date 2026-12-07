@@ -1,5 +1,5 @@
 /**
- * Formatea un valor numérico como moneda en euros (`es-ES`).
+ * Convierte un importe a texto formateado en euros (es-ES), cayendo a 0 € si no es un número válido.
  * @param {number|string|null|undefined} amount
  * @returns {string}
  */

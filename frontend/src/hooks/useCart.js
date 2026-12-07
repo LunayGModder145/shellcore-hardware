@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { createOrder } from '../services/orderService';
 
 /**
- * Hook para gestionar el carrito de compra y enviar el pedido a la API.
+ * Gestiona artículos del carrito, totales y envío del pedido al backend.
  */
 export function useCart() {
   const [items, setItems] = useState([]);
@@ -10,6 +10,7 @@ export function useCart() {
   const [submitError, setSubmitError] = useState(null);
   const [lastOrder, setLastOrder] = useState(null);
 
+  /** Suma un producto o incrementa su cantidad si ya está en el carrito. */
   const addItem = useCallback((product, quantity = 1) => {
     if (!product?.id || quantity < 1) return;
 
@@ -27,6 +28,7 @@ export function useCart() {
     });
   }, []);
 
+  /** Cambia la cantidad de un producto o lo elimina si llega a 0 o menos. */
   const updateQuantity = useCallback((productId, quantity) => {
     if (quantity <= 0) {
       setItems((prev) => prev.filter((entry) => entry.product.id !== productId));
@@ -61,6 +63,7 @@ export function useCart() {
     [items]
   );
 
+  /** Envía el pedido actual a la API y limpia el carrito si todo sale bien. */
   const submitOrder = useCallback(
     async ({ customerName, customerEmail, userId = 1 }) => {
       if (items.length === 0) {

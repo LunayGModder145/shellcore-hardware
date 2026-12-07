@@ -1,3 +1,4 @@
+/* Contenedor general de la portada con espaciado vertical amplio entre secciones */
 .home-page {
   display: flex;
   flex-direction: column;
@@ -11,6 +12,7 @@
   gap: 1rem;
 }
 
+/* Cabecera de cada bloque con título a la izquierda y acción a la derecha */
 .home-section__head {
   display: flex;
   flex-wrap: wrap;
@@ -25,6 +27,7 @@
   color: var(--color-text-primary, #111827);
 }
 
+/* Grid responsive de campañas destacadas */
 .home-campaigns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -39,6 +42,7 @@
   border-top: 4px solid var(--color-brand-green, #15803d);
 }
 
+/* Franja superior con degradado suave, badge de campaña e imagen del producto */
 .home-campaign-card__banner {
   position: relative;
   height: 135px;
@@ -70,6 +74,7 @@
   display: block;
 }
 
+/* Cuerpo de la campaña con botón anclado al final */
 .home-campaign-card__body {
   padding: 1.1rem;
   display: flex;
@@ -98,6 +103,7 @@
   font-weight: 700;
 }
 
+/* Accesos rápidos a categorías */
 .home-categories {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -116,6 +122,7 @@
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
+/* Pequeño levantamiento y borde verde al pasar el ratón */
 .home-category-tile:hover {
   transform: translateY(-2px);
   border-color: var(--color-brand-green, #15803d);
@@ -148,6 +155,7 @@
   font-size: 0.92rem;
 }
 
+/* Cuadrícula de productos destacados en portada */
 .home-featured-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

@@ -3,6 +3,8 @@ const manufacturerController = require('../controllers/manufacturerController');
 
 const router = Router();
 
+// Rutas de consulta de fabricantes (documentadas para Swagger en /api/docs)
+
 /**
  * @openapi
  * /api/manufacturers:

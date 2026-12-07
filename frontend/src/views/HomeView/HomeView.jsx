@@ -44,6 +44,18 @@ const CATEGORIES = [
   { label: 'Periféricos', query: 'Azoth', image: '/images/products/rog-azoth.jpg' },
 ];
 
+/**
+ * Portada con campañas, accesos rápidos por categoría y productos destacados.
+ * @param {object} props
+ * @param {Array<object>} [props.products=[]]
+ * @param {boolean} [props.loading=false]
+ * @param {() => void} [props.onNavigateCatalog]
+ * @param {(query: string) => void} [props.onFilterCatalog]
+ * @param {(productId: number|string) => void} [props.onSelectProduct]
+ * @param {(productId: number|string) => boolean} [props.isWishlisted]
+ * @param {(productId: number|string) => void} [props.onToggleWishlist]
+ * @param {(product: object) => void} [props.onAddToCart]
+ */
 export function HomeView({
   products = [],
   loading = false,
@@ -54,6 +66,7 @@ export function HomeView({
   onToggleWishlist,
   onAddToCart,
 }) {
+  // Muestra una selección corta en portada antes de ir al catálogo completo
   const featuredProducts = products.slice(0, 4);
 
   return (

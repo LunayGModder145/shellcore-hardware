@@ -1,7 +1,7 @@
 import './Footer.css';
 
 /**
- * Footer de Shellcore Hardware.
+ * Pie de página de Shellcore Hardware.
  */
 export function Footer() {
   return (
