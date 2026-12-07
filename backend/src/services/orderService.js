@@ -1,6 +1,9 @@
 const { Order, Product, User } = require('../models');
 const { AppError } = require('../middlewares/errorHandler');
 
+const CUSTOMER_NAME_REGEX = /^[A-Za-zÀ-ÖØ-öø-ÿ' -]{2,80}$/;
+const CUSTOMER_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 /**
  * Servicio encargado de validar, crear y consultar pedidos del checkout simulado.
  */
@@ -13,7 +16,7 @@ class OrderService {
 
   /**
    * Genera un identificador legible y único para el pedido.
-   * @returns {string} Código de pedido (ej. SHC-20261202-4821).
+   * @returns {string} Código de pedido (ej. SHC-20261207-4821).
    */
   generateOrderNumber() {
     const now = new Date();
@@ -31,31 +34,86 @@ class OrderService {
   }
 
   /**
-   * Crea un pedido a partir de los artículos solicitados y calcula el total en servidor.
-   * @param {object} payload - Datos del pedido.
-   * @param {Array<{ productId: number|string, quantity: number|string }>} payload.items - Artículos del carrito.
-   * @param {number|string} [payload.userId] - ID opcional de usuario registrado.
-   * @returns {Promise<object>} Pedido creado.
-   * @throws {AppError} Si los datos son inválidos (400) o algún producto/usuario no existe (400/404).
+   * Resuelve o valida el usuario asociado al pedido a partir de `userId` o datos de cliente.
+   * @param {object} params
+   * @param {number|string|null|undefined} params.userId
+   * @param {string|undefined} params.customerName
+   * @param {string|undefined} params.customerEmail
+   * @returns {Promise<number>} ID de usuario válido en base de datos.
+   * @throws {AppError} Si faltan datos válidos (400) o el usuario indicado no existe (404).
    */
-  async createOrder({ items, userId } = {}) {
-    if (!Array.isArray(items) || items.length === 0) {
-      throw new AppError('El pedido debe incluir al menos un artículo en "items"', 400);
-    }
-
-    let resolvedUserId = null;
+  async resolveOrderUserId({ userId, customerName, customerEmail }) {
     if (userId !== undefined && userId !== null && userId !== '') {
       const parsedUserId = Number.parseInt(userId, 10);
       if (!Number.isInteger(parsedUserId) || parsedUserId < 1) {
         throw new AppError('El parámetro "userId" debe ser un entero positivo', 400);
       }
 
-      const user = await this.User.findByPk(parsedUserId);
-      if (!user) {
+      const existingById = await this.User.findByPk(parsedUserId);
+      if (!existingById) {
         throw new AppError(`Usuario con id ${parsedUserId} no encontrado`, 404);
       }
-      resolvedUserId = user.id;
+      return existingById.id;
     }
+
+    const trimmedName = String(customerName || '').trim();
+    const trimmedEmail = String(customerEmail || '').trim().toLowerCase();
+
+    if (!trimmedName || !trimmedEmail) {
+      throw new AppError(
+        'Debes indicar "userId" o bien "customerName" y "customerEmail" válidos para crear el pedido',
+        400
+      );
+    }
+
+    if (!CUSTOMER_NAME_REGEX.test(trimmedName)) {
+      throw new AppError(
+        'El nombre del cliente debe tener entre 2 y 80 caracteres y solo letras, espacios, guiones o apóstrofos',
+        400
+      );
+    }
+
+    if (!CUSTOMER_EMAIL_REGEX.test(trimmedEmail)) {
+      throw new AppError('El correo electrónico del cliente no tiene un formato válido', 400);
+    }
+
+    const existingUser = await this.User.findOne({ where: { email: trimmedEmail } });
+    if (existingUser) {
+      if (existingUser.fullName !== trimmedName) {
+        await existingUser.update({ fullName: trimmedName });
+      }
+      return existingUser.id;
+    }
+
+    const createdUser = await this.User.create({
+      fullName: trimmedName,
+      email: trimmedEmail,
+      shippingAddress: 'Entrega simulada (checkout web)',
+    });
+
+    return createdUser.id;
+  }
+
+  /**
+   * Crea un pedido a partir de los artículos solicitados y calcula el total en servidor.
+   * @param {object} payload - Datos del pedido.
+   * @param {Array<{ productId: number|string, quantity: number|string }>} payload.items - Artículos del carrito.
+   * @param {number|string} [payload.userId] - ID opcional de usuario registrado.
+   * @param {string} [payload.customerName] - Nombre del cliente si no se envía `userId`.
+   * @param {string} [payload.customerEmail] - Correo del cliente si no se envía `userId`.
+   * @returns {Promise<object>} Pedido creado.
+   * @throws {AppError} Si los datos son inválidos (400) o algún producto/usuario no existe (400/404).
+   */
+  async createOrder({ items, userId, customerName, customerEmail } = {}) {
+    if (!Array.isArray(items) || items.length === 0) {
+      throw new AppError('El pedido debe incluir al menos un artículo en "items"', 400);
+    }
+
+    const resolvedUserId = await this.resolveOrderUserId({
+      userId,
+      customerName,
+      customerEmail,
+    });
 
     const normalizedQuantities = new Map();
     for (const item of items) {

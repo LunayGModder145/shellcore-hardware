@@ -1,22 +1,40 @@
-//Este middleware se encarga de los errores centralizados (validacion 400, no encontrado 404 e inesperado 500)
-
+/**
+ * Error operacional controlado para respuestas HTTP (400, 404, etc.).
+ */
 class AppError extends Error {
+  /**
+   * @param {string} message - Mensaje descriptivo del error.
+   * @param {number} [statusCode=500] - Código de estado HTTP.
+   */
   constructor(message, statusCode = 500) {
     super(message);
     this.statusCode = statusCode;
     this.isOperational = true;
 
     Error.captureStackTrace(this, this.constructor);
-  } 
+  }
 }
 
-function notFoundHandler (req, res, next) {
-    next(new AppError(`Ruta no encontrada: ${req.method} ${req.originalUrl}`, 404));
+/**
+ * Middleware para rutas no encontradas (404).
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @param {import('express').NextFunction} next
+ */
+function notFoundHandler(req, res, next) {
+  next(new AppError(`Ruta no encontrada: ${req.method} ${req.originalUrl}`, 404));
 }
 
+/**
+ * Middleware centralizado de manejo de errores.
+ * @param {Error & { statusCode?: number, isOperational?: boolean }} err
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @param {import('express').NextFunction} _next
+ */
 // eslint-disable-next-line no-unused-vars
-function errorHandler(err, req, res, next) {
-  const statusCode = err.statuscode || 500
+function errorHandler(err, req, res, _next) {
+  const statusCode = err.statusCode || 500;
   const response = {
     error: err.message || 'Error interno en el servidor',
   };
@@ -29,7 +47,7 @@ function errorHandler(err, req, res, next) {
 }
 
 module.exports = {
-    AppError,
-    notFoundHandler,
-    errorHandler,
+  AppError,
+  notFoundHandler,
+  errorHandler,
 };

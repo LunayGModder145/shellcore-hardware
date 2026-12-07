@@ -1,6 +1,9 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
+/**
+ * Modelo Sequelize para fabricantes de hardware y audio (`manufacturers`).
+ */
 const Manufacturer = sequelize.define('Manufacturer', {
   id: {
     type: DataTypes.INTEGER,

@@ -1,6 +1,9 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
+/**
+ * Modelo Sequelize para productos del catálogo (`products`).
+ */
 const Product = sequelize.define('Product', {
   id: {
     type: DataTypes.INTEGER,

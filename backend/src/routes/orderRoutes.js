@@ -29,6 +29,16 @@ const router = Router();
  *               userId:
  *                 type: integer
  *                 example: 1
+ *                 description: ID opcional de usuario registrado si no se envían datos de cliente
+ *               customerName:
+ *                 type: string
+ *                 example: Leonardo Delgado
+ *                 description: Nombre del cliente cuando se crea el pedido desde el checkout web
+ *               customerEmail:
+ *                 type: string
+ *                 format: email
+ *                 example: leo@ejemplo.com
+ *                 description: Correo del cliente cuando se crea el pedido desde el checkout web
  *               items:
  *                 type: array
  *                 items:

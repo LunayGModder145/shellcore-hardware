@@ -1,19 +1,22 @@
 const { DataTypes } = require('sequelize')
 const sequelize = require('../config/database');
 
+/**
+ * Modelo Sequelize para clientes/usuarios de pedidos (`users`).
+ */
 const User = sequelize.define(
-    'User',
-    {
-      id: {
-        type: DataTypes.INTEGER,
-        primaryKey: true,
-        autoIncrement: true,
-       },
-      fullName: {
+  'User',
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    fullName: {
       type: DataTypes.STRING,
       allowNull: false,
     },
-      email: {
+    email: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,
@@ -21,7 +24,7 @@ const User = sequelize.define(
         isEmail: true,
       },
     },
-      shippingAddress: {
+    shippingAddress: {
       type: DataTypes.STRING,
       allowNull: false,
     },
@@ -33,4 +36,3 @@ const User = sequelize.define(
 );
 
 module.exports = User;
-       
