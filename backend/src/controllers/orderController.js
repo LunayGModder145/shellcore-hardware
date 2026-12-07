@@ -13,14 +13,27 @@ class OrderController {
 
   /**
    * Crea un nuevo pedido simulado.
-   * @param {import('express').Request} req - Petición con `items` y opcionalmente `userId` en `req.body`.
+   * @param {import('express').Request} req - Petición con `items` y datos de cliente o `userId` en `req.body`.
    * @param {import('express').Response} res - Respuesta Express.
    * @param {import('express').NextFunction} next - Middleware de errores.
    * @returns {Promise<void>}
    */
   async create(req, res, next) {
     try {
-      const order = await this.service.createOrder(req.body);
+      const body = req.body || {};
+      const customer = body.customer || body.user || {};
+
+      const payload = {
+        ...body,
+        customerName:
+          body.customerName ?? body.fullName ?? body.name ?? customer.fullName ?? customer.name,
+        customerEmail:
+          body.customerEmail ?? body.email ?? customer.email,
+        shippingAddress:
+          body.shippingAddress ?? body.address ?? customer.shippingAddress ?? customer.address,
+      };
+
+      const order = await this.service.createOrder(payload);
       res.status(201).json({ data: order });
     } catch (error) {
       next(error);

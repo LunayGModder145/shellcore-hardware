@@ -2,37 +2,47 @@ const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
 /**
- * Modelo Sequelize para clientes/usuarios de pedidos (`users`).
+ * Modelo Sequelize para pedidos (`orders`).
  */
-const User = sequelize.define(
-  'User',
+const Order = sequelize.define(
+  'Order',
   {
     id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true,
     },
-    fullName: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    email: {
+    orderNumber: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,
-      validate: {
-        isEmail: true,
-      },
     },
-    shippingAddress: {
+    userId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    items: {
+      type: DataTypes.JSONB,
+      allowNull: false,
+    },
+    totalAmount: {
+      type: DataTypes.DECIMAL(10, 2),
+      allowNull: false,
+    },
+    estimatedDeliveryMinutes: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    status: {
       type: DataTypes.STRING,
       allowNull: false,
+      defaultValue: 'CONFIRMED_SIMULATED',
     },
   },
   {
-    tableName: 'users',
+    tableName: 'orders',
     timestamps: true,
   }
 );
 
-module.exports = User;
+module.exports = Order;

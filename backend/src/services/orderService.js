@@ -36,13 +36,28 @@ class OrderService {
   /**
    * Resuelve o valida el usuario asociado al pedido a partir de `userId` o datos de cliente.
    * @param {object} params
-   * @param {number|string|null|undefined} params.userId
-   * @param {string|undefined} params.customerName
-   * @param {string|undefined} params.customerEmail
+   * @param {number|string|null|undefined} [params.userId]
+   * @param {string} [params.customerName]
+   * @param {string} [params.fullName]
+   * @param {string} [params.name]
+   * @param {string} [params.customerEmail]
+   * @param {string} [params.email]
+   * @param {string} [params.shippingAddress]
+   * @param {string} [params.address]
    * @returns {Promise<number>} ID de usuario válido en base de datos.
    * @throws {AppError} Si faltan datos válidos (400) o el usuario indicado no existe (404).
    */
-  async resolveOrderUserId({ userId, customerName, customerEmail }) {
+  async resolveOrderUserId({
+    userId,
+    customerName,
+    fullName,
+    name,
+    customerEmail,
+    email,
+    shippingAddress,
+    address,
+  } = {}) {
+    
     if (userId !== undefined && userId !== null && userId !== '') {
       const parsedUserId = Number.parseInt(userId, 10);
       if (!Number.isInteger(parsedUserId) || parsedUserId < 1) {
@@ -56,39 +71,48 @@ class OrderService {
       return existingById.id;
     }
 
-    const trimmedName = String(customerName || '').trim();
-    const trimmedEmail = String(customerEmail || '').trim().toLowerCase();
+    const resolvedName = String(customerName ?? fullName ?? name ?? '').trim();
+    const resolvedEmail = String(customerEmail ?? email ?? '').trim().toLowerCase();
+    const resolvedAddress =
+      String(shippingAddress ?? address ?? '').trim() || 'Entrega simulada (checkout web)';
 
-    if (!trimmedName || !trimmedEmail) {
+    if (!resolvedName || !resolvedEmail) {
       throw new AppError(
-        'Debes indicar "userId" o bien "customerName" y "customerEmail" válidos para crear el pedido',
+        'Debes indicar "userId" o bien nombre y correo electrónico válidos para crear el pedido',
         400
       );
     }
 
-    if (!CUSTOMER_NAME_REGEX.test(trimmedName)) {
+    if (!CUSTOMER_NAME_REGEX.test(resolvedName)) {
       throw new AppError(
         'El nombre del cliente debe tener entre 2 y 80 caracteres y solo letras, espacios, guiones o apóstrofos',
         400
       );
     }
 
-    if (!CUSTOMER_EMAIL_REGEX.test(trimmedEmail)) {
+    if (!CUSTOMER_EMAIL_REGEX.test(resolvedEmail)) {
       throw new AppError('El correo electrónico del cliente no tiene un formato válido', 400);
     }
 
-    const existingUser = await this.User.findOne({ where: { email: trimmedEmail } });
+    const existingUser = await this.User.findOne({ where: { email: resolvedEmail } });
     if (existingUser) {
-      if (existingUser.fullName !== trimmedName) {
-        await existingUser.update({ fullName: trimmedName });
+      const updates = {};
+      if (existingUser.fullName !== resolvedName) {
+        updates.fullName = resolvedName;
+      }
+      if (!existingUser.shippingAddress) {
+        updates.shippingAddress = resolvedAddress;
+      }
+      if (Object.keys(updates).length > 0) {
+        await existingUser.update(updates);
       }
       return existingUser.id;
     }
-
-    const createdUser = await this.User.create({
-      fullName: trimmedName,
-      email: trimmedEmail,
-      shippingAddress: 'Entrega simulada (checkout web)',
+  
+    const createdUser = await this.User.create({      
+      fullName: resolvedName,
+      email: resolvedEmail,
+      shippingAddress: resolvedAddress,
     });
 
     return createdUser.id;
@@ -100,11 +124,28 @@ class OrderService {
    * @param {Array<{ productId: number|string, quantity: number|string }>} payload.items - Artículos del carrito.
    * @param {number|string} [payload.userId] - ID opcional de usuario registrado.
    * @param {string} [payload.customerName] - Nombre del cliente si no se envía `userId`.
+   * @param {string} [payload.fullName] - Alias de nombre del cliente.
+   * @param {string} [payload.name] - Alias alternativo de nombre.
    * @param {string} [payload.customerEmail] - Correo del cliente si no se envía `userId`.
+   * @param {string} [payload.email] - Alias de correo del cliente.
+   * @param {string} [payload.shippingAddress] - Dirección opcional de envío.
+   * @param {string} [payload.address] - Alias de dirección.
    * @returns {Promise<object>} Pedido creado.
    * @throws {AppError} Si los datos son inválidos (400) o algún producto/usuario no existe (400/404).
    */
-  async createOrder({ items, userId, customerName, customerEmail } = {}) {
+
+  async createOrder({
+    items,
+    userId,
+    customerName,
+    fullName,
+    name,
+    customerEmail,
+    email,
+    shippingAddress,
+    address,
+  } = {}) {
+    
     if (!Array.isArray(items) || items.length === 0) {
       throw new AppError('El pedido debe incluir al menos un artículo en "items"', 400);
     }
@@ -112,7 +153,12 @@ class OrderService {
     const resolvedUserId = await this.resolveOrderUserId({
       userId,
       customerName,
+      fullName,
+      name,
       customerEmail,
+      email,
+      shippingAddress,
+      address,
     });
 
     const normalizedQuantities = new Map();

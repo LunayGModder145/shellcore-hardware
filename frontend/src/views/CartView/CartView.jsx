@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { formatEur } from '../utils/formatCurrency';
-import { isValidCustomerName, isValidEmail } from '../utils/validators';
+import { formatEur } from '../../utils/formatCurrency';
+import { isValidCustomerName, isValidEmail } from '../../utils/validators';
 import './CartView.css';
 
 const SHIPPING_OPTIONS = [
