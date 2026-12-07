@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { formatEur } from '../utils/formatCurrency';
+import { isValidCustomerName, isValidEmail } from '../utils/validators';
 import './CartView.css';
 
 const SHIPPING_OPTIONS = [
@@ -6,13 +8,22 @@ const SHIPPING_OPTIONS = [
   { id: 'express', label: 'Envío Express (24h o menos)', seconds: 8, fee: 5.99 },
 ];
 
-function formatEur(amount) {
-  return Number(amount || 0).toLocaleString('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  });
-}
-
+/**
+ * Vista de carrito activo y formulario de checkout simulado.
+ * @param {object} props
+ * @param {Array<{ product: object, quantity: number }>} [props.items=[]]
+ * @param {number} [props.totalItems=0]
+ * @param {number} [props.subtotal=0]
+ * @param {boolean} [props.submitting=false]
+ * @param {string|null} [props.submitError=null]
+ * @param {(productId: number|string, quantity: number) => void} [props.onUpdateQuantity]
+ * @param {(productId: number|string) => void} [props.onRemoveItem]
+ * @param {() => void} [props.onClearCart]
+ * @param {(created: object, receiptSnapshot: object) => void} [props.onOrderCreated]
+ * @param {(payload: { customerName: string, customerEmail: string }) => Promise<object|null>} [props.onSubmitOrder]
+ * @param {(productId: number|string) => void} [props.onSelectProduct]
+ * @param {() => void} [props.onBackToCatalog]
+ */
 export function CartView({
   items = [],
   totalItems = 0,
@@ -46,6 +57,18 @@ export function CartView({
 
     if (!trimmedName || !trimmedEmail) {
       setValidationError('Introduce tu nombre y correo electrónico para simular el pedido.');
+      return;
+    }
+
+    if (!isValidCustomerName(trimmedName)) {
+      setValidationError(
+        'El nombre debe tener entre 2 y 80 caracteres y solo puede incluir letras, espacios, guiones o apóstrofos.'
+      );
+      return;
+    }
+
+    if (!isValidEmail(trimmedEmail)) {
+      setValidationError('Introduce un correo electrónico válido (ejemplo: usuario@dominio.com).');
       return;
     }
 

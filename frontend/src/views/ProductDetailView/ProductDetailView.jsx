@@ -1,7 +1,8 @@
+import { formatEur } from '../../utils/formatCurrency';
 import './ProductDetailView.css';
 
 /**
- * Formatea el campo JSONB `specs` para mostrarlo en una tabla/lista legible.
+ * Formatea el campo JSONB `specs` para mostrarlo en una lista legible.
  * @param {unknown} specs
  * @returns {Array<{ label: string, value: string }>}
  */
@@ -34,6 +35,18 @@ function formatSpecsEntries(specs) {
   return [];
 }
 
+/**
+ * Vista de detalle de un producto y los datos de su fabricante.
+ * @param {object} props
+ * @param {object|null} props.product
+ * @param {object|null} props.manufacturer
+ * @param {boolean} [props.loading=false]
+ * @param {string|null} [props.error=null]
+ * @param {boolean} [props.isWishlisted=false]
+ * @param {() => void} [props.onBackToCatalog]
+ * @param {(productId: number|string) => void} [props.onToggleWishlist]
+ * @param {(product: object) => void} [props.onAddToCart]
+ */
 export function ProductDetailView({
   product,
   manufacturer,
@@ -67,11 +80,7 @@ export function ProductDetailView({
     );
   }
 
-  const formattedPrice = Number(product.price || 0).toLocaleString('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  });
-
+  const formattedPrice = formatEur(product.price);
   const specsList = formatSpecsEntries(product.specs);
   const mfrName = manufacturer?.name || product.manufacturer?.name || 'No disponible';
   const mfrCif = manufacturer?.cif || product.manufacturer?.cif || 'No disponible';
@@ -89,7 +98,6 @@ export function ProductDetailView({
       </div>
 
       <div className="detail-grid">
-        {/* Columna izquierda: Imagen + Ficha técnica */}
         <div className="detail-main-col">
           <div className="card detail-media-card">
             {product.imageUrl ? (
@@ -124,7 +132,6 @@ export function ProductDetailView({
           </div>
         </div>
 
-        {/* Columna derecha: Compra estilo tienda + Datos del fabricante */}
         <aside className="detail-side-col">
           <div className="card detail-buy-card">
             <span className="detail-category-pill">
@@ -164,7 +171,6 @@ export function ProductDetailView({
             </div>
           </div>
 
-          {/* Bloque obligatorio de Fabricante (nombre, CIF y dirección) */}
           <div className="card detail-mfr-card">
             <h2 className="detail-section-title">Datos del fabricante</h2>
             <dl className="detail-mfr-list">

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
+import { formatEur } from '../../utils/formatCurrency';
 import './OrderReceiptView.css';
 
-function formatEur(amount) {
-  return Number(amount || 0).toLocaleString('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  });
-}
-
+/**
+ * Vista del recibo de pedido confirmado y simulación del temporizador de despacho.
+ * @param {object} props
+ * @param {object|null} [props.order=null]
+ * @param {object|null} [props.receipt=null]
+ * @param {() => void} [props.onBackToCatalog]
+ */
 export function OrderReceiptView({
   order = null,
   receipt = null,
@@ -21,12 +22,16 @@ export function OrderReceiptView({
       return undefined;
     }
 
+    if (countdownOffset >= shippingSeconds) {
+      return undefined;
+    }
+
     const interval = setInterval(() => {
       setCountdownOffset((prev) => prev + 1);
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [order, receipt]);
+  }, [order, receipt, countdownOffset, shippingSeconds]);
 
   if (!order && !receipt) {
     return (
@@ -45,6 +50,10 @@ export function OrderReceiptView({
   const total = Number(receipt?.total ?? order?.total ?? 0);
   const baseImponible = total / 1.21;
   const ivaAmount = total - baseImponible;
+  const progressPercent =
+    shippingSeconds > 0
+      ? Math.min(100, Math.round(((shippingSeconds - countdownSeconds) / shippingSeconds) * 100))
+      : 100;
 
   return (
     <section className="cart-page" aria-labelledby="receipt-heading">
@@ -82,16 +91,7 @@ export function OrderReceiptView({
           <div className="cart-confirmation__bar">
             <div
               className="cart-confirmation__bar-fill"
-              style={{
-                width: `${
-                  shippingSeconds > 0
-                    ? Math.min(
-                        100,
-                        Math.round(((shippingSeconds - countdownSeconds) / shippingSeconds) * 100)
-                      )
-                    : 100
-                }%`,
-              }}
+              style={{ width: `${progressPercent}%` }}
             />
           </div>
 

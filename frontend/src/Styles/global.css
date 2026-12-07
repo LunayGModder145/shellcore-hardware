@@ -1,33 +1,33 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html,
 body {
-    margin: 0;
-    padding: 0;
-    font-family: var(--font-sans);
-    background-color: var(color-bg-page);
-    color: var(--color-text-primary);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
-    display: block;
-    max-width: 100%;
+  display: block;
+  max-width: 100%;
 }
 
 button,
 input,
 select {
-    font-family: inherit;
+  font-family: inherit;
 }
 
 button {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 /* Estructura vertical para mantener el footer abajo */
@@ -38,47 +38,47 @@ button {
 }
 
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 42px;
-    padding: 0.6rem 1rem;;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    font-weight: 600;
-    font-size: 0.92rem;
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;    
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 
 .btn:active {
-    transform: scale(0.99);
+  transform: scale(0.99);
 }
 
-.btn:primary {
+.btn--primary {
   background-color: var(--color-brand-green);
-  color: var(color-text-inverse);
+  color: var(--color-text-inverse);
 }
 
-.btn:primary:hover {
+.btn--primary:hover {
   background-color: var(--color-brand-green-hover);
 }
 
-.btn:secondary {
+.btn--secondary {
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
   border-color: var(--color-border-strong);
 }
 
-.btn:secondary:hover {
+.btn--secondary:hover {
   background-color: var(--color-bg-subtle);
 }
 
 .card {
- background-color: var(--color-bg-surface);
- border: var(--color-border);
- border-radius: (--radius-md);
- box-shadow: var(--shadow-sm);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Grid mobile-first: 1 columna en móvil -> 2 en tablet -> 3 y 4 en escritorio */
@@ -110,6 +110,6 @@ button {
 .price-tag {
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--color-brand-red);
+  color: var(--color-brand-green-hover);
   font-variant-numeric: tabular-nums;
 }

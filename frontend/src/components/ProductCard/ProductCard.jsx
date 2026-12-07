@@ -1,5 +1,15 @@
+import { formatEur } from '../../utils/formatCurrency';
 import './ProductCard.css';
 
+/**
+ * Tarjeta de producto para el catálogo o la lista de deseados.
+ * @param {object} props
+ * @param {object} props.product
+ * @param {boolean} [props.isWishlisted=false]
+ * @param {(productId: number|string) => void} [props.onSelectProduct]
+ * @param {(productId: number|string) => void} [props.onToggleWishlist]
+ * @param {(product: object) => void} [props.onAddToCart]
+ */
 export function ProductCard({
   product,
   isWishlisted = false,
@@ -8,10 +18,7 @@ export function ProductCard({
   onAddToCart,
 }) {
   const manufacturerName = product.manufacturer?.name || 'Fabricante no especificado';
-  const formattedPrice = Number(product.price || 0).toLocaleString('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  });
+  const formattedPrice = formatEur(product.price);
 
   return (
     <article className="card product-card">

@@ -6,7 +6,6 @@ import './Header.css';
  * @param {object} props
  * @param {number} [props.cartCount=0] - Cantidad total de unidades en el carrito.
  * @param {number} [props.wishlistCount=0] - Cantidad de productos en deseados.
- * @param {string} [props.activeView='catalog'] - Vista activa ('catalog' | 'detail' | 'wishlist' | 'cart').
  * @param {() => void} [props.onGoCatalog] - Navega a la vista del catálogo.
  * @param {() => void} [props.onOpenWishlist] - Navega a la vista de deseados.
  * @param {() => void} [props.onOpenCart] - Acción al pulsar el botón del carrito.
