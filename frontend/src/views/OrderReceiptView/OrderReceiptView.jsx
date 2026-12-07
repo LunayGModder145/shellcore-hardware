@@ -16,6 +16,7 @@ export function OrderReceiptView({
 }) {
   const shippingSeconds = Number(receipt?.shippingSeconds || 15);
   const [countdownOffset, setCountdownOffset] = useState(0);
+  const [showThankYouModal, setShowThankYouModal] = useState(false);
 
   useEffect(() => {
     if (!order && !receipt) {
@@ -54,6 +55,7 @@ export function OrderReceiptView({
     shippingSeconds > 0
       ? Math.min(100, Math.round(((shippingSeconds - countdownSeconds) / shippingSeconds) * 100))
       : 100;
+  const isOrderLineCompleted = progressPercent >= 100;
 
   return (
     <section className="cart-page" aria-labelledby="receipt-heading">
@@ -139,11 +141,51 @@ export function OrderReceiptView({
             </>
           )}
 
+          {isOrderLineCompleted && (
+            <button
+              type="button"
+              className="btn cart-primary-btn receipt-claim-btn"
+              onClick={() => setShowThankYouModal(true)}
+            >
+              Obtener pedido
+            </button>
+          )}
+
           <button type="button" className="btn cart-primary-btn cart-ticket__cta" onClick={onBackToCatalog}>
             Volver al catálogo
           </button>
         </div>
       </div>
+
+      {showThankYouModal && (
+        <div
+          className="receipt-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="receipt-thankyou-title"
+          onClick={() => setShowThankYouModal(false)}
+        >
+          <div className="receipt-modal" onClick={(e) => e.stopPropagation()}>
+            <span className="receipt-modal__badge">Shellcore Hardware</span>
+            <h3 id="receipt-thankyou-title" className="receipt-modal__title">
+              ¡Muchas gracias por darle tu atención al proyecto!
+            </h3>
+            <p className="receipt-modal__text">
+              Agradezco de corazón que hayas entrado, probado el flujo de compra y dedicado tu
+              tiempo a revisar este proyecto. Lo construí con muchas ganas para que se sintiera
+              como una tienda real de hardware y audio.
+            </p>
+            <p className="receipt-modal__signature">— Leo (Shellcore Hardware)</p>
+            <button
+              type="button"
+              className="btn cart-primary-btn receipt-modal__close"
+              onClick={() => setShowThankYouModal(false)}
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

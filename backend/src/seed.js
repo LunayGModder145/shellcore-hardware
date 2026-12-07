@@ -37,7 +37,7 @@ const buildProducts = (m) => [
     category: 'GPU',
     description: 'Tarjeta gráfica de referencia para renderizado 3D, entrenamiento local de modelos y gaming 4K.',
     specs: { vram: '32 GB GDDR7', bus: '512-bit', tdp: '575W' },
-    imageUrl: 'https://placehold.co/600x400?text=RTX+5090',
+    imageUrl: '/images/products/rtx-5090.jpg',
     manufacturerId: m.NVIDIA.id,
   },
   {
@@ -47,7 +47,7 @@ const buildProducts = (m) => [
     category: 'GPU',
     description: 'Aceleradora profesional para estaciones de trabajo, simulación y cargas de IA intensivas.',
     specs: { vram: '48 GB GDDR6 ECC', cudaCores: 18176, tdp: '300W' },
-    imageUrl: 'https://placehold.co/600x400?text=RTX+6000+Ada',
+    imageUrl: '/images/products/rtx-6000-ada.jpg',
     manufacturerId: m.NVIDIA.id,
   },
   {
@@ -57,7 +57,7 @@ const buildProducts = (m) => [
     category: 'GPU',
     description: 'Alto rendimiento en 1440p/4K y aceleración por hardware para edición y flujos creativos.',
     specs: { vram: '16 GB GDDR6X', bus: '256-bit', tdp: '320W' },
-    imageUrl: 'https://placehold.co/600x400?text=RTX+4080+Super',
+    imageUrl: '/images/products/rtx-4080-super.jpg',
     manufacturerId: m.NVIDIA.id,
   },
   {
@@ -67,7 +67,7 @@ const buildProducts = (m) => [
     category: 'GPU',
     description: 'Equilibrio sólido entre memoria de vídeo, eficiencia térmica y rendimiento en creadores.',
     specs: { vram: '16 GB GDDR6X', bus: '256-bit', tdp: '285W' },
-    imageUrl: 'https://placehold.co/600x400?text=RTX+4070+Ti+Super',
+    imageUrl: '/images/products/rtx-4070-ti-super.jpg',
     manufacturerId: m.NVIDIA.id,
   },
   {
@@ -77,7 +77,7 @@ const buildProducts = (m) => [
     category: 'GPU',
     description: 'Opción compacta y de bajo consumo para equipos de entrada y 1080p con DLSS.',
     specs: { vram: '8 GB GDDR6', bus: '128-bit', tdp: '115W' },
-    imageUrl: 'https://placehold.co/600x400?text=RTX+4060',
+    imageUrl: '/images/products/rtx-4060.jpg',
     manufacturerId: m.NVIDIA.id,
   },
 
@@ -89,7 +89,7 @@ const buildProducts = (m) => [
     category: 'Workstation',
     description: 'Estación de trabajo compacta de alto rendimiento para ingeniería, datos y desarrollo.',
     specs: { ram: '64 GB DDR5', storage: '2 TB NVMe SSD', formFactor: 'SFF Workstation' },
-    imageUrl: 'https://placehold.co/600x400?text=ThinkStation+P3+Ultra',
+    imageUrl: '/images/products/thinkstation-p3-ultra.jpg',
     manufacturerId: m.Lenovo.id,
   },
   {
@@ -99,7 +99,7 @@ const buildProducts = (m) => [
     category: 'Laptop',
     description: 'Portátil de gran potencia con pantalla de alta tasa de refresco y refrigeración avanzada.',
     specs: { ram: '32 GB DDR5', storage: '2 TB SSD', display: '16" 240Hz QHD+' },
-    imageUrl: 'https://placehold.co/600x400?text=Legion+Pro+7i',
+    imageUrl: '/images/products/legion-pro-7i.jpg',
     manufacturerId: m.Lenovo.id,
   },
   {
@@ -109,7 +109,7 @@ const buildProducts = (m) => [
     category: 'Laptop',
     description: 'Portátil profesional pensado para compilación, virtualización y trabajo continuo.',
     specs: { ram: '64 GB DDR5', storage: '1 TB SSD', display: '16" IPS' },
-    imageUrl: 'https://placehold.co/600x400?text=ThinkPad+P16',
+    imageUrl: '/images/products/thinkpad-p16.jpg',
     manufacturerId: m.Lenovo.id,
   },
   {
@@ -119,7 +119,7 @@ const buildProducts = (m) => [
     category: 'Laptop',
     description: 'Portátil versátil para estudio, programación y sesiones de juego sin disparar el presupuesto.',
     specs: { ram: '16 GB DDR5', storage: '1 TB SSD', display: '15.6" 144Hz FHD' },
-    imageUrl: 'https://placehold.co/600x400?text=Lenovo+LOQ+15',
+    imageUrl: '/images/products/lenovo-loq-15.jpg',
     manufacturerId: m.Lenovo.id,
   },
 
@@ -131,7 +131,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Micrófono de condensador de diafragma grande con ruido propio ultra bajo para voces.',
     specs: { polarPattern: 'Cardioid', capsule: '1" Large Diaphragm', connection: 'XLR' },
-    imageUrl: 'https://placehold.co/600x400?text=Rode+NT1',
+    imageUrl: '/images/products/rode-nt1.jpg',
     manufacturerId: m['Rode Microphones'].id,
   },
   {
@@ -141,7 +141,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Micrófono dinámico con doble conectividad XLR y USB-C para voz, streaming y podcast.',
     specs: { polarPattern: 'Cardioid', connection: 'XLR / USB-C', dsp: 'Built-in APHEX' },
-    imageUrl: 'https://placehold.co/600x400?text=Rode+PodMic+USB',
+    imageUrl: '/images/products/rode-podmic-usb.jpg',
     manufacturerId: m['Rode Microphones'].id,
   },
   {
@@ -151,7 +151,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Pareja emparejada de condensador de diafragma pequeño para acústica y captura estéreo.',
     specs: { polarPattern: 'Cardioid', capsule: '0.5" Condenser', connection: 'XLR' },
-    imageUrl: 'https://placehold.co/600x400?text=Rode+NT5+Pair',
+    imageUrl: '/images/products/rode-nt5-pair.jpg',
     manufacturerId: m['Rode Microphones'].id,
   },
   {
@@ -161,7 +161,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Brazo articulado silencioso con gestión de cableado integrado para estudio y escritorio.',
     specs: { maxLoad: '1.2 kg', reach: '940 mm', threading: '3/8" y 5/8"' },
-    imageUrl: 'https://placehold.co/600x400?text=Rode+PSA1+',
+    imageUrl: '/images/products/rode-psa1-plus.jpg',
     manufacturerId: m['Rode Microphones'].id,
   },
   {
@@ -171,7 +171,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Consola compacta de producción de audio con previos Revolution y pads programables.',
     specs: { preamps: '2x Revolution', resolution: '24-bit / 96kHz', usb: 'Dual USB-C' },
-    imageUrl: 'https://placehold.co/600x400?text=Rodecaster+Duo',
+    imageUrl: '/images/products/rodecaster-duo.jpg',
     manufacturerId: m['Rode Microphones'].id,
   },
 
@@ -183,7 +183,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Interfaz de audio de dos entradas con previos detallados, Air Mode y Auto Gain.',
     specs: { inputs: '2x Mic/Line/Inst', resolution: '24-bit / 192kHz', phantomPower: '+48V' },
-    imageUrl: 'https://placehold.co/600x400?text=Scarlett+2i2+4th',
+    imageUrl: '/images/products/scarlett-2i2-4th.jpg',
     manufacturerId: m['Focusrite Audio'].id,
   },
   {
@@ -193,7 +193,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Interfaz compacta de un canal para grabación vocal, guitarra y producción en casa.',
     specs: { inputs: '1x Mic + 1x Inst', resolution: '24-bit / 192kHz', phantomPower: '+48V' },
-    imageUrl: 'https://placehold.co/600x400?text=Scarlett+Solo+4th',
+    imageUrl: '/images/products/scarlett-solo-4th.jpg',
     manufacturerId: m['Focusrite Audio'].id,
   },
   {
@@ -203,7 +203,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Interfaz de cuatro entradas y cuatro salidas con loopback y routing flexible.',
     specs: { inputs: '4x Analog Inputs', resolution: '24-bit / 192kHz', midi: 'Yes (DIN)' },
-    imageUrl: 'https://placehold.co/600x400?text=Scarlett+4i4+4th',
+    imageUrl: '/images/products/scarlett-4i4-4th.jpg',
     manufacturerId: m['Focusrite Audio'].id,
   },
   {
@@ -213,7 +213,7 @@ const buildProducts = (m) => [
     category: 'Audio',
     description: 'Interfaz de gama superior con previos de baja distorsión y emulación analógica ISA.',
     specs: { inputs: '2x Mic/Line/Inst', resolution: '24-bit / 192kHz', adat: 'Optical Input' },
-    imageUrl: 'https://placehold.co/600x400?text=Clarett+2Pre',
+    imageUrl: '/images/products/clarett-2pre.jpg',
     manufacturerId: m['Focusrite Audio'].id,
   },
 
@@ -225,7 +225,7 @@ const buildProducts = (m) => [
     category: 'GPU',
     description: 'Ensamblaje de alta gama con disipación de gran tamaño y doble BIOS.',
     specs: { vram: '24 GB GDDR6X', cooling: 'Triple Axial-tech', tdp: '450W' },
-    imageUrl: 'https://placehold.co/600x400?text=ROG+Strix+4090',
+    imageUrl: '/images/products/rog-strix-4090.jpg',
     manufacturerId: m['ASUS ROG'].id,
   },
   {
@@ -235,7 +235,7 @@ const buildProducts = (m) => [
     category: 'Monitor',
     description: 'Monitor OLED QHD a 240 Hz con respuesta instantánea y alto contraste.',
     specs: { panel: '27" OLED QHD', refreshRate: '240Hz', responseTime: '0.03ms' },
-    imageUrl: 'https://placehold.co/600x400?text=ROG+Swift+OLED',
+    imageUrl: '/images/products/rog-swift-oled.jpg',
     manufacturerId: m['ASUS ROG'].id,
   },
   {
@@ -245,7 +245,7 @@ const buildProducts = (m) => [
     category: 'Motherboard',
     description: 'Placa base ATX con soporte DDR5, PCIe 5.0 y amplia conectividad de almacenamiento.',
     specs: { socket: 'AM5', memory: 'DDR5', expansion: 'PCIe 5.0 x16' },
-    imageUrl: 'https://placehold.co/600x400?text=ROG+X670E-E',
+    imageUrl: '/images/products/rog-x670e-e.jpg',
     manufacturerId: m['ASUS ROG'].id,
   },
   {
@@ -255,7 +255,7 @@ const buildProducts = (m) => [
     category: 'Peripherals',
     description: 'Teclado mecánico custom 75% con pantalla OLED, junta de silicona y conectividad tri-mode.',
     specs: { layout: '75%', connectivity: '2.4GHz / BT / USB', hotSwap: true },
-    imageUrl: 'https://placehold.co/600x400?text=ROG+Azoth',
+    imageUrl: '/images/products/rog-azoth.jpg',
     manufacturerId: m['ASUS ROG'].id,
   },
 ];
@@ -352,20 +352,18 @@ async function seed() {
 
     const productsData = buildProducts(manufacturerMap);
     await Product.bulkCreate(productsData);
-    
-    
+
     const createdUsers = await User.bulkCreate(usersData, {
-    returning: true,
+      returning: true,
     });
 
     const userMap = createdUsers.reduce((acc, user) => {
-    acc[user.email] = user;
-    return acc;
+      acc[user.email] = user;
+      return acc;
     }, {});
 
     await Order.bulkCreate(buildOrders(userMap));
     console.log('Usuarios y pedidos de ejemplo insertados.');
-
 
     console.log(
       `Seed completado: ${createdManufacturers.length} fabricantes y ${productsData.length} productos insertados.`

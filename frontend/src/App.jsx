@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useMatch, useNavigate } from 'react-router-dom
 import { Header } from './components/Header/Header';
 import { Main } from './components/Main/Main';
 import { Footer } from './components/Footer/Footer';
+import { HomeView } from './views/HomeView/HomeView';
 import { CatalogView } from './views/CatalogView/CatalogView';
 import { ProductDetailView } from './views/ProductDetailView/ProductDetailView';
 import { WishlistView } from './views/WishlistView/WishlistView';
@@ -40,6 +41,7 @@ export function App() {
     setPage,
     setSearchQuery,
     setSorting,
+    resetFilters,
   } = useProducts();
 
   const {
@@ -83,13 +85,25 @@ export function App() {
 
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  const handleSelectProduct = (productId) => {
-    navigate(`/products/${productId}`);
+  const handleGoHome = () => {
+    navigate('/home');
     scrollTop();
   };
 
   const handleGoCatalog = () => {
-    navigate('/');
+    resetFilters?.();
+    navigate('/catalog');
+    scrollTop();
+  };
+
+  const handleFilterCatalog = (query) => {
+    setSearchQuery(query || '');
+    navigate('/catalog');
+    scrollTop();
+  };
+
+  const handleSelectProduct = (productId) => {
+    navigate(`/products/${productId}`);
     scrollTop();
   };
 
@@ -139,6 +153,7 @@ export function App() {
       <Header
         cartCount={totalItems}
         wishlistCount={wishlistCount}
+        onGoHome={handleGoHome}
         onGoCatalog={handleGoCatalog}
         onOpenWishlist={handleOpenWishlist}
         onOpenCart={handleOpenCart}
@@ -146,8 +161,26 @@ export function App() {
 
       <Main>
         <Routes>
+          <Route path="/" element={<Navigate to="/home" replace />} />
+
           <Route
-            path="/"
+            path="/home"
+            element={
+              <HomeView
+                products={products}
+                loading={loading}
+                onNavigateCatalog={handleGoCatalog}
+                onFilterCatalog={handleFilterCatalog}
+                onSelectProduct={handleSelectProduct}
+                isWishlisted={isWishlisted}
+                onToggleWishlist={toggleWishlist}
+                onAddToCart={addItem}
+              />
+            }
+          />
+
+          <Route
+            path="/catalog"
             element={
               <CatalogView
                 products={products}
@@ -228,7 +261,7 @@ export function App() {
             }
           />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </Main>
 

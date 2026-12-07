@@ -40,6 +40,9 @@ export function CartView({
 }) {
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
   const [validationError, setValidationError] = useState(null);
   const [shippingId, setShippingId] = useState('standard');
 
@@ -54,6 +57,9 @@ export function CartView({
 
     const trimmedName = customerName.trim();
     const trimmedEmail = customerEmail.trim();
+    const cleanCard = cardNumber.replace(/\s+/g, '');
+    const cleanExpiry = cardExpiry.trim();
+    const cleanCvv = cardCvv.trim();
 
     if (!trimmedName || !trimmedEmail) {
       setValidationError('Introduce tu nombre y correo electrónico para simular el pedido.');
@@ -69,6 +75,21 @@ export function CartView({
 
     if (!isValidEmail(trimmedEmail)) {
       setValidationError('Introduce un correo electrónico válido (ejemplo: usuario@dominio.com).');
+      return;
+    }
+
+    if (!/^\d{13,19}$/.test(cleanCard)) {
+      setValidationError('Introduce un número de tarjeta de entre 13 y 19 dígitos.');
+      return;
+    }
+
+    if (!/^\d{2}\/\d{2}$/.test(cleanExpiry)) {
+      setValidationError('Introduce la caducidad en formato MM/AA (ej. 12/28).');
+      return;
+    }
+
+    if (!/^\d{3,4}$/.test(cleanCvv)) {
+      setValidationError('Introduce un CVV de 3 o 4 dígitos.');
       return;
     }
 
@@ -96,6 +117,9 @@ export function CartView({
     if (created) {
       setCustomerName('');
       setCustomerEmail('');
+      setCardNumber('');
+      setCardExpiry('');
+      setCardCvv('');
       onOrderCreated?.(created, receiptSnapshot);
     }
   };
@@ -264,6 +288,48 @@ export function CartView({
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="leo@ejemplo.com"
+                  disabled={submitting}
+                  required
+                />
+              </div>
+
+              <div className="cart-field">
+                <label htmlFor="checkout-card">Tarjeta de crédito o débito</label>
+                <input
+                  id="checkout-card"
+                  type="text"
+                  maxLength={19}
+                  value={cardNumber}
+                  onChange={(e) => setCardNumber(e.target.value)}
+                  placeholder="4532015112830001"
+                  disabled={submitting}
+                  required
+                />
+              </div>
+
+              <div className="cart-field">
+                <label htmlFor="checkout-expiry">Fecha de caducidad (MM/AA)</label>
+                <input
+                  id="checkout-expiry"
+                  type="text"
+                  maxLength={5}
+                  value={cardExpiry}
+                  onChange={(e) => setCardExpiry(e.target.value)}
+                  placeholder="12/28"
+                  disabled={submitting}
+                  required
+                />
+              </div>
+
+              <div className="cart-field">
+                <label htmlFor="checkout-cvv">CVV</label>
+                <input
+                  id="checkout-cvv"
+                  type="text"
+                  maxLength={4}
+                  value={cardCvv}
+                  onChange={(e) => setCardCvv(e.target.value)}
+                  placeholder="123"
                   disabled={submitting}
                   required
                 />

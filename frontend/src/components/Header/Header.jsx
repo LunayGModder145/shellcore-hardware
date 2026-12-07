@@ -1,18 +1,10 @@
 import { Link, NavLink } from 'react-router-dom';
 import './Header.css';
 
-/**
- * Cabecera superior de Shellcore Hardware.
- * @param {object} props
- * @param {number} [props.cartCount=0] - Cantidad total de unidades en el carrito.
- * @param {number} [props.wishlistCount=0] - Cantidad de productos en deseados.
- * @param {() => void} [props.onGoCatalog] - Navega a la vista del catálogo.
- * @param {() => void} [props.onOpenWishlist] - Navega a la vista de deseados.
- * @param {() => void} [props.onOpenCart] - Acción al pulsar el botón del carrito.
- */
 export function Header({
   cartCount = 0,
   wishlistCount = 0,
+  onGoHome,
   onGoCatalog,
   onOpenWishlist,
   onOpenCart,
@@ -21,9 +13,9 @@ export function Header({
     <header className="site-header">
       <div className="site-header__inner">
         <Link
-          to="/"
+          to="/home"
           className="site-header__brand"
-          onClick={() => onGoCatalog?.()}
+          onClick={() => onGoHome?.()}
         >
           <span>Shellcore Hardware</span>
           <span className="site-header__badge">Tech Store</span>
@@ -31,8 +23,16 @@ export function Header({
 
         <nav className="site-header__actions" aria-label="Navegación principal">
           <NavLink
-            to="/"
+            to="/home"
             end
+            onClick={() => onGoHome?.()}
+            className={({ isActive }) => `nav-pill ${isActive ? 'is-active' : ''}`}
+          >
+            Inicio
+          </NavLink>
+
+          <NavLink
+            to="/catalog"
             onClick={() => onGoCatalog?.()}
             className={({ isActive }) => `nav-pill ${isActive ? 'is-active' : ''}`}
           >

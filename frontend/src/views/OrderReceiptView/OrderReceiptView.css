@@ -157,3 +157,71 @@
   margin-top: 0.35rem;
   width: 100%;
 }
+
+.receipt-claim-btn {
+  width: 100%;
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.receipt-claim-btn:hover {
+  background-color: #15803d;
+}
+
+.receipt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.receipt-modal {
+  width: 100%;
+  max-width: 440px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.receipt-modal__badge {
+  align-self: flex-start;
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.receipt-modal__title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #111827;
+}
+
+.receipt-modal__text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.receipt-modal__signature {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-brand-green, #15803d);
+}
+
+.receipt-modal__close {
+  align-self: flex-end;
+}
