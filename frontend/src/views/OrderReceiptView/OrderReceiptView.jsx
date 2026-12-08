@@ -57,6 +57,10 @@ export function OrderReceiptView({
       ? Math.min(100, Math.round(((shippingSeconds - countdownSeconds) / shippingSeconds) * 100))
       : 100;
   const isOrderLineCompleted = progressPercent >= 100;
+  const cleanShippingLabel = String(receipt?.shippingLabel || 'Envío Estándar').replace(
+    /\s*\(([^)]+)\)$/,
+    ' $1'
+  );
 
   return (
     <section className="cart-page" aria-labelledby="receipt-heading">
@@ -83,7 +87,7 @@ export function OrderReceiptView({
 
         <div className="card cart-ticket">
           <div className="cart-confirmation__tracker-head">
-            <span>Estado de despacho: {receipt?.shippingLabel || 'Envío Estándar'}:</span>
+            <span>Tipo de envío elegido: {cleanShippingLabel}:</span>
             <strong>
               {countdownSeconds > 0
                 ? `${countdownSeconds}s restantes`
@@ -100,7 +104,7 @@ export function OrderReceiptView({
 
           {receipt?.items?.length > 0 && (
             <>
-              <h3 className="cart-ticket__section-title">Productos</h3>
+              <h3 className="cart-ticket__section-title">Productos:</h3>
               <ul className="cart-ticket__list">
                 {receipt.items.map((item) => (
                   <li key={item.id} className="cart-ticket__row">
@@ -114,17 +118,13 @@ export function OrderReceiptView({
 
               <div className="cart-ticket__breakdown">
                 <div className="cart-ticket__row">
-                  <span>Productos</span>
-                  <span>{formatEur(receipt.subtotal)}</span>
-                </div>
-                <div className="cart-ticket__row">
-                  <span>Envío ({receipt.shippingLabel})</span>
+                  <span>Envío</span>
                   <span>
                     {receipt.shippingFee === 0 ? 'Gratis' : formatEur(receipt.shippingFee)}
                   </span>
                 </div>
                 <p className="cart-ticket__tax-note">
-                  Base imponible {formatEur(baseImponible)} más IVA (21%){' '}
+                  Base imponible: {formatEur(baseImponible)} más IVA (21%){' '}
                   {formatEur(ivaAmount)}
                 </p>
               </div>
@@ -137,7 +137,7 @@ export function OrderReceiptView({
               </div>
 
               <p className="cart-ticket__payment-note">
-                Pago simulado verificado · Garantía oficial Shellcore
+                Pago simulado verificado · Garantía oficial de Shellcore
               </p>
             </>
           )}
@@ -172,11 +172,11 @@ export function OrderReceiptView({
               ¡Muchas gracias por darle atención mi proyecto!
             </h3>
             <p className="receipt-modal__text">
-              De verdad, gradezco de corazón que hayas entrado y dedicado tu
+              De verdad, agradezco de corazón que hayas entrado y dedicado tu
               tiempo a revisar este proyecto. Lo desarrollé con mucha paciencia para que se sintiera
               lo más cercano posible a una tienda real de hardware y audio, jeje.
             </p>
-            <p className="receipt-modal__signature">—Atte: Leonardo Delgado / LunayGModder15 en Github</p>
+            <p className="receipt-modal__signature">—Atte: Leonardo Delgado / LunayGModder145 en Github</p>
             <button
               type="button"
               className="btn cart-primary-btn receipt-modal__close"

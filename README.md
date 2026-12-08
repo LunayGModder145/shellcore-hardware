@@ -182,3 +182,8 @@ Abre la URL local indicada por Vite (habitualmente `http://localhost:5173`).
 
 - **Validación en Frontend y Backend:** Tanto el formulario de checkout (`frontend/src/views/CartView/CartView.jsx` y `frontend/src/utils/validators.js`) como el servicio de pedidos (`backend/src/services/orderService.js`) validan el nombre del cliente (`/^[A-Za-zÀ-ÖØ-öø-ÿ' -]{2,80}$/`), el correo electrónico (`/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`) y los campos de pago simulado, recalculando siempre los totales en el servidor.
 - **Gestión centralizada de errores:** El middleware `errorHandler.js` captura instancias de `AppError` y devuelve respuestas JSON uniformes (`{ "error": "..." }`) con el código HTTP correspondiente (`400`, `404`, `500`).
+
+## Pruebas y despliegue
+
+- **Testing:** Pruebas automatizadas en backend (Jest + Supertest) y frontend (Vitest).
+- **Entornos y despliegue:** Desarrollo local con variables `.env` y Docker Compose; base de datos PostgreSQL alojada en Supabase y aplicaciones desplegadas en Render (con ping periódico mediante `cron-job.org` para mantener activo el servicio).
